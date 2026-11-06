@@ -1,5 +1,5 @@
 import com.replaymod.gradle.preprocess.PreprocessTask
-import gg.essential.gradle.util.setJvmDefault
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 
 plugins {
     kotlin("jvm")
@@ -15,7 +15,7 @@ base.archivesName = "universalcraft-standalone"
 kotlin.compilerOptions.moduleName = "universalcraft-standalone"
 publishing.publications.named<MavenPublication>("maven") { artifactId = "universalcraft-standalone" }
 java.withSourcesJar()
-tasks.compileKotlin.setJvmDefault("all")
+kotlin.compilerOptions.jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
 kotlin.jvmToolchain(8)
 
 dependencies {
@@ -84,7 +84,7 @@ fun setupPreprocessor() {
             ".kt" to PreprocessTask.DEFAULT_KEYWORDS,
         )
         vars = mapOf(
-            "MC" to 99999,
+            "MC" to 99_99_99,
             "FABRIC" to 1,
             "FORGE" to 0,
             "NEOFORGE" to 0,

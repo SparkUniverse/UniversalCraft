@@ -1,6 +1,10 @@
 package gg.essential.universal;
 
 import gg.essential.universal.render.ScissorState;
+import gg.essential.universal.render.UGpuDevice;
+import gg.essential.universal.render.UGpuDeviceImpl;
+import gg.essential.universal.render.UGpuPlatformAdapter;
+import gg.essential.universal.render.UGpuPlatformAdapterImpl;
 import gg.essential.universal.shader.BlendState;
 import gg.essential.universal.utils.ReleasedDynamicTexture;
 import gg.essential.universal.vertex.UVertexConsumer;
@@ -32,7 +36,6 @@ import java.util.regex.Pattern;
 //#else
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.WorldRenderer;
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
@@ -46,6 +49,12 @@ import static org.lwjgl.opengl.GL11.GL_TEXTURE_BINDING_2D;
 import static org.lwjgl.opengl.GL13.GL_ACTIVE_TEXTURE;
 import static org.lwjgl.opengl.GL13.GL_TEXTURE0;
 
+//#if MC >= 26.2
+//$$ import com.mojang.blaze3d.PrimitiveTopology;
+//#else
+import net.minecraft.client.renderer.Tessellator;
+//#endif
+
 //#if MC>=12111
 //$$ import com.mojang.blaze3d.textures.FilterMode;
 //#endif
@@ -58,7 +67,7 @@ import static org.lwjgl.opengl.GL13.GL_TEXTURE0;
 //#if MC>=12106
 //$$ import com.mojang.blaze3d.systems.RenderPass;
 //$$ import com.mojang.blaze3d.textures.GpuTextureView;
-//$$ import gg.essential.universal.render.URenderPass;
+//$$ import gg.essential.universal.render.URenderPassLegacyImpl;
 //$$ import gg.essential.universal.render.URenderPipeline;
 //$$ import gg.essential.universal.vertex.UBuiltBuffer;
 //$$ import net.minecraft.client.font.BakedGlyph;
@@ -116,7 +125,9 @@ import net.minecraft.client.renderer.vertex.VertexFormatElement;
 //$$ import net.minecraft.util.text.StringTextComponent;
 //$$ import net.minecraft.util.text.ITextProperties;
 //$$ import net.minecraft.client.renderer.RenderType;
+//#if MC < 1.21.6
 //$$ import net.minecraft.client.renderer.IRenderTypeBuffer;
+//#endif
 //$$ import java.util.ArrayList;
 //$$ import java.util.Optional;
 //#else
@@ -152,7 +163,8 @@ public class UGraphics {
     //$$ public static void init() { /* triggers static initializer */ }
     //$$ @ApiStatus.Internal
     //$$ public static final Gl2Renderer RENDERER = new Gl2Renderer();
-    //$$ private static final NvgFont MC_FONT;
+    //$$ @ApiStatus.Internal
+    //$$ public static final NvgFont MC_FONT;
     //$$ static {
     //$$     URL fontUrl = UGraphics.class.getResource("/fonts/Minecraft-Regular.otf");
     //$$     assert fontUrl != null;
@@ -191,11 +203,7 @@ public class UGraphics {
     //#endif
 
     //#if MC>=12100
-    //$$ /**
-    //$$  * A buffer to use for storing sorted quad vertex indices. The buffer will automatically grow as needed,
-    //$$  * the specified size is not a hard cap.
-    //$$  */
-    //$$ private static final BufferAllocator SORTED_QUADS_ALLOCATOR = new BufferAllocator(65536);
+    //$$ private static final BufferAllocator ALLOCATOR = new BufferAllocator(65536);
     //#endif
 
     public UGraphics(WorldRenderer instance) {
@@ -219,6 +227,14 @@ public class UGraphics {
         //#else
         return new UGraphics(getTessellator().getWorldRenderer());
         //#endif
+    }
+
+    public static UGpuPlatformAdapter getPlatformAdapter() {
+        return UGpuPlatformAdapterImpl.INSTANCE;
+    }
+
+    public static UGpuDevice getDevice() {
+        return UGpuDeviceImpl.INSTANCE;
     }
 
     //#if MC<11700
@@ -258,7 +274,7 @@ public class UGraphics {
     }
     //#endif
 
-    //#if !STANDALONE
+    //#if MC < 26.2
     public static Tessellator getTessellator() {
         return Tessellator.getInstance();
     }
@@ -707,9 +723,9 @@ public class UGraphics {
                 //#else
                 //$$ GpuTextureView lightTexture = MinecraftClient.getInstance().gameRenderer.getLightmapTextureManager().getGlTextureView();
                 //#endif
-    //$$             try (URenderPass renderPass = new URenderPass()) {
+    //$$             try (URenderPassLegacyImpl renderPass = new URenderPassLegacyImpl()) {
     //$$                 renderPass.draw(UBuiltBuffer.wrap(builtBuffer), URenderPipeline.wrap(pipeline), builder -> {
-    //$$                     RenderPass mcRenderPass = ((URenderPass.DrawCallBuilderImpl) builder).getMc();
+    //$$                     RenderPass mcRenderPass = ((URenderPassLegacyImpl.DrawCallBuilderImpl) builder).getMc();
                         //#if MC>=12111
                         //$$ mcRenderPass.bindTexture("Sampler0", texture, RenderSystem.getSamplerCache().get(FilterMode.NEAREST));
                         //$$ mcRenderPass.bindTexture("Sampler2", lightTexture, RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
@@ -729,7 +745,11 @@ public class UGraphics {
     //$$             flush();
     //$$             pipeline = drawable.getPipeline();
     //$$             texture = drawable.textureView();
-    //$$             bufferBuilder = Tessellator.getInstance().begin(pipeline.getVertexFormatMode(), pipeline.getVertexFormat());
+                //#if MC >= 26.2
+                //$$ bufferBuilder = new BufferBuilder(ALLOCATOR, pipeline.getPrimitiveTopology(), pipeline.getVertexFormatBinding(0));
+                //#else
+                //$$ bufferBuilder = Tessellator.getInstance().begin(pipeline.getVertexFormatMode(), pipeline.getVertexFormat());
+                //#endif
     //$$         }
     //$$         drawable.render(matrix, bufferBuilder, light, false);
     //$$     }
@@ -1073,7 +1093,9 @@ public class UGraphics {
 
         public final int glMode;
         //#if !STANDALONE
-        //#if MC>=11700
+        //#if MC >= 26.2
+        //$$ public final PrimitiveTopology mcMode;
+        //#elseif MC>=11700
         //$$ public final VertexFormat.DrawMode mcMode;
         //#else
         public final int mcMode;
@@ -1091,7 +1113,20 @@ public class UGraphics {
             //#endif
         }
 
-        //#if MC>=11700 && !STANDALONE
+        //#if STANDALONE
+        //#elseif MC >= 26.2
+        //$$ private static PrimitiveTopology glToMcDrawMode(int glMode) {
+        //$$     switch (glMode) {
+        //$$         case GL11.GL_LINES: return PrimitiveTopology.LINES;
+        //$$         case GL11.GL_LINE_STRIP: return PrimitiveTopology.DEBUG_LINE_STRIP;
+        //$$         case GL11.GL_TRIANGLES: return PrimitiveTopology.TRIANGLES;
+        //$$         case GL11.GL_TRIANGLE_STRIP: return PrimitiveTopology.TRIANGLE_STRIP;
+        //$$         case GL11.GL_TRIANGLE_FAN: return PrimitiveTopology.TRIANGLE_FAN;
+        //$$         case GL11.GL_QUADS: return PrimitiveTopology.QUADS;
+        //$$         default: throw new IllegalArgumentException("Unsupported draw mode " + glMode);
+        //$$     }
+        //$$ }
+        //#elseif MC >= 1.17
         //$$ private static VertexFormat.DrawMode glToMcDrawMode(int glMode) {
         //$$     switch (glMode) {
         //$$         case GL11.GL_LINES: return VertexFormat.DrawMode.LINES;
@@ -1107,8 +1142,15 @@ public class UGraphics {
         //$$         default: throw new IllegalArgumentException("Unsupported draw mode " + glMode);
         //$$     }
         //$$ }
-        //$$
-        //$$ private static DrawMode fromMc(VertexFormat.DrawMode mcMode) {
+        //#endif
+
+        //#if MC >= 1.17 && !STANDALONE
+        //$$ @ApiStatus.Internal
+        //#if MC >= 26.2
+        //$$ public static DrawMode fromMc(PrimitiveTopology mcMode) {
+        //#else
+        //$$ public static DrawMode fromMc(VertexFormat.DrawMode mcMode) {
+        //#endif
         //$$     switch (mcMode) {
         //$$         case LINES: return DrawMode.LINES;
                 //#if MC>=12111
@@ -1137,7 +1179,7 @@ public class UGraphics {
             }
         }
 
-        //#if MC>=11600 && !STANDALONE
+        //#if MC>=11600 && MC < 26.2
         //$$ public static DrawMode fromRenderLayer(RenderType renderLayer) {
             //#if MC>=11700
             //$$ return fromMc(renderLayer.getDrawMode());
@@ -1196,7 +1238,9 @@ public class UGraphics {
     }
     private UGraphics beginInternal(DrawMode mode, VertexFormat format) {
         vertexFormat = format;
-        //#if MC>=12100
+        //#if MC >= 26.2
+        //$$ instance = new BufferBuilder(ALLOCATOR, mode.mcMode, format);
+        //#elseif MC>=12100
         //$$ instance = getTessellator().begin(mode.mcMode, format);
         //#else
         instance.begin(mode.mcMode, format);
@@ -1289,7 +1333,7 @@ public class UGraphics {
         return beginWithActiveShader(mode, format);
     }
 
-    //#if MC>=11600
+    //#if MC>=11600 && MC < 26.2
     //$$ private RenderType renderLayer;
     //$$ public UGraphics beginRenderLayer(RenderType renderLayer) {
     //$$     this.renderLayer = renderLayer;
@@ -1322,7 +1366,7 @@ public class UGraphics {
         //$$ BuiltBuffer builtBuffer = instance.endNullable();
         //$$ if (builtBuffer == null) return;
         //#endif
-        //#if MC>=11600
+        //#if MC>=11600 && MC < 26.2
         //$$ if (renderLayer != null) {
             //#if MC>=12100
             //$$ renderLayer.draw(builtBuffer);
@@ -1351,12 +1395,12 @@ public class UGraphics {
         //$$ BuiltBuffer builtBuffer = instance.endNullable();
         //$$ if (builtBuffer == null) return;
         //#if MC>=12102
-        //$$ builtBuffer.sortQuads(SORTED_QUADS_ALLOCATOR, RenderSystem.getProjectionType().getVertexSorter());
+        //$$ builtBuffer.sortQuads(ALLOCATOR, RenderSystem.getProjectionType().getVertexSorter());
         //#else
-        //$$ builtBuffer.sortQuads(SORTED_QUADS_ALLOCATOR, RenderSystem.getVertexSorting());
+        //$$ builtBuffer.sortQuads(ALLOCATOR, RenderSystem.getVertexSorting());
         //#endif
         //#endif
-        //#if MC>=11600
+        //#if MC>=11600 && MC < 26.2
         //$$ if (renderLayer != null) {
             //#if MC>=12100
             //$$ renderLayer.draw(builtBuffer);
@@ -1409,7 +1453,16 @@ public class UGraphics {
     //$$     if (vertexFormat == null) {
     //$$         throw new IllegalStateException("Must call `begin` before `draw`.");
     //$$     }
-    //$$     RENDERER.draw(instance, drawMode, shader);
+    //$$     if (shader != null) {
+    //$$         if (shader.getUSampler() != null) {
+    //$$             shader.getUSampler().setValue(GL20.glGetInteger(GL20.GL_TEXTURE_BINDING_2D));
+    //$$         }
+    //$$         shader.getShader().bind();
+    //$$     }
+    //$$     RENDERER.draw(instance, drawMode);
+    //$$     if (shader != null) {
+    //$$         shader.getShader().unbind();
+    //$$     }
     //$$ }
     //#else
     private void doDraw(

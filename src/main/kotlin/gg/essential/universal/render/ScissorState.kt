@@ -2,6 +2,7 @@ package gg.essential.universal.render
 
 import org.lwjgl.opengl.GL11
 import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 //#if MC==12105
 //$$ import com.mojang.blaze3d.systems.RenderSystem
@@ -18,13 +19,35 @@ internal data class ScissorState(val enabled: Boolean, val x: Int, val y: Int, v
         //$$     RenderSystem.SCISSOR_STATE.disable()
         //$$ }
         //#else
+        glActivate()
+        //#endif
+    }
+
+    fun glActivate() {
         if (enabled) {
             GL11.glEnable(GL11.GL_SCISSOR_TEST)
         } else {
             GL11.glDisable(GL11.GL_SCISSOR_TEST)
         }
         GL11.glScissor(x, y, width, height)
-        //#endif
+    }
+
+    fun coerceIn(x: Int, y: Int, width: Int, height: Int): ScissorState {
+        var x1 = this.x
+        var x2 = this.x + this.width
+        var y1 = this.y
+        var y2 = this.y + this.height
+        x1 = x1.coerceAtLeast(x)
+        x2 = x2.coerceAtMost(x + width)
+        y1 = y1.coerceAtLeast(y)
+        y2 = y2.coerceAtMost(y + height)
+        return ScissorState(
+            enabled,
+            x1,
+            y1,
+            (x2 - x1).coerceAtLeast(0),
+            (y2 - y1).coerceAtLeast(0),
+        )
     }
 
     companion object {
@@ -36,7 +59,7 @@ internal data class ScissorState(val enabled: Boolean, val x: Int, val y: Int, v
         //#endif
 
         // Note: LWJGL2 requires a buffer of 16 elements, even if the property we query only has 4
-        private val tmpIntBuffer = ByteBuffer.allocateDirect(16 * Int.SIZE_BYTES).asIntBuffer()
+        private val tmpIntBuffer = ByteBuffer.allocateDirect(16 * Int.SIZE_BYTES).order(ByteOrder.nativeOrder()).asIntBuffer()
 
         fun active(): ScissorState {
             //#if MC>=12106 && !STANDALONE
@@ -44,6 +67,11 @@ internal data class ScissorState(val enabled: Boolean, val x: Int, val y: Int, v
             //#elseif MC==12105
             //$$ return with(RenderSystem.SCISSOR_STATE) { ScissorState(isEnabled, x, y, width, height) }
             //#else
+            return glActive()
+            //#endif
+        }
+
+        fun glActive(): ScissorState {
             val bounds = tmpIntBuffer
                 //#if MC>=11600
                 //$$ .also { GL11.glGetIntegerv(GL11.GL_SCISSOR_BOX, it) }
@@ -57,7 +85,6 @@ internal data class ScissorState(val enabled: Boolean, val x: Int, val y: Int, v
                 width = bounds[2],
                 height = bounds[3],
             )
-            //#endif
         }
     }
 }

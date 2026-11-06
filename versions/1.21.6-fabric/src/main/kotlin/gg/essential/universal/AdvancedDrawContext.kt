@@ -1,16 +1,18 @@
+//#if MC < 26.3
 package gg.essential.universal
 
 import com.mojang.blaze3d.systems.ProjectionType
 import com.mojang.blaze3d.systems.RenderSystem
 import gg.essential.universal.utils.TemporaryTextureAllocator
-import net.minecraft.client.MinecraftClient
-import net.minecraft.client.gl.RenderPipelines
+import gg.essential.universal.utils.drawTexture
 import net.minecraft.client.gui.DrawContext
-import net.minecraft.client.texture.AbstractTexture
-import net.minecraft.util.Identifier
 
 //#if MC >= 26.1
+//#if MC >= 26.2
+//$$ import org.joml.Matrix4f
+//#else
 //$$ import net.minecraft.client.renderer.Projection
+//#endif
 //$$ import net.minecraft.client.renderer.ProjectionMatrixBuffer
 //#else
 import net.minecraft.client.render.ProjectionMatrix2
@@ -29,7 +31,11 @@ import net.minecraft.client.render.ProjectionMatrix2
  */
 internal class AdvancedDrawContext : AutoCloseable {
     //#if MC >= 26.1
+    //#if MC >= 26.2
+    //$$ private val projection = Matrix4f()
+    //#else
     //$$ private val projection = Projection()
+    //#endif
     //$$ private var allocatedProjectionMatrix: ProjectionMatrixBuffer? = null
     //#else
     private var allocatedProjectionMatrix: ProjectionMatrix2? = null
@@ -57,7 +63,16 @@ internal class AdvancedDrawContext : AutoCloseable {
             allocatedProjectionMatrix = projectionMatrix
         }
         //#if MC >= 26.1
+        //#if MC >= 26.2
+        //$$ projection.setOrtho(
+        //$$     0f, width.toFloat() / scaleFactor,
+        //$$     height.toFloat() / scaleFactor, 0f,
+        //$$     1000f, 21000f,
+        //$$     RenderSystem.getDevice().deviceInfo.isZZeroToOne,
+        //$$ )
+        //#else
         //$$ projection.setupOrtho(1000f, 21000f, width.toFloat() / scaleFactor, height.toFloat() / scaleFactor, true)
+        //#endif
         //$$ val projectionMatrixBuffer = projectionMatrix.getBuffer(projection)
         //#else
         val projectionMatrixBuffer = projectionMatrix.set(width.toFloat() / scaleFactor, height.toFloat() / scaleFactor)
@@ -80,36 +95,7 @@ internal class AdvancedDrawContext : AutoCloseable {
     }
 
     fun draw(context: DrawContext, texture: TemporaryTextureAllocator.TextureAllocation) {
-        val width = texture.width
-        val height = texture.height
-        val scaleFactor = UResolution.scaleFactor.toFloat()
-
-        val textureManager = MinecraftClient.getInstance().textureManager
-        val identifier = Identifier.of("universalcraft", "__tmp_texture__")
-        textureManager.registerTexture(identifier, object : AbstractTexture() {
-            init { glTextureView = texture.textureView }
-            override fun close() {} // we don't want the later `destroyTexture` to close our texture
-        })
-
-        context.matrices.pushMatrix()
-        context.matrices.scale(1/scaleFactor, 1/scaleFactor) // drawTexture only accepts `int`s
-        context.drawTexture(
-            RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
-            identifier,
-            // x, y
-            0, 0,
-            // u, v
-            0f, height.toFloat(),
-            // width, height
-            width, height,
-            // uWidth, vHeight
-            width, -height,
-            // textureWidth, textureHeight
-            width, height,
-        )
-        context.matrices.popMatrix()
-
-        textureManager.destroyTexture(identifier)
+        context.drawTexture(UGraphics.getPlatformAdapter().textureView(texture.textureView))
     }
 
     fun nextFrame() {
@@ -120,3 +106,4 @@ internal class AdvancedDrawContext : AutoCloseable {
         textureAllocator.close()
     }
 }
+//#endif

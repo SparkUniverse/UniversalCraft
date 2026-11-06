@@ -88,7 +88,7 @@ public final class gg/essential/universal/UDesktop {
 }
 
 public class gg/essential/universal/UGraphics {
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static field EMPTY_WITH_FONT_ID Lnet/minecraft/network/chat/Style;
 	@1.16.2-forge
 	public static field EMPTY_WITH_FONT_ID Lnet/minecraft/util/text/Style;
@@ -97,7 +97,7 @@ public class gg/essential/universal/UGraphics {
 	public static field ZERO_TEXT_ALPHA I
 	@1.8.9-forge
 	public fun <init> (Lnet/minecraft/client/renderer/WorldRenderer;)V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun <init> (Lcom/mojang/blaze3d/vertex/BufferBuilder;)V
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public fun <init> (Lnet/minecraft/client/render/BufferBuilder;)V
@@ -107,10 +107,14 @@ public class gg/essential/universal/UGraphics {
 	public static fun alphaFunc (IF)V
 	public static fun areShadersSupported ()Z
 	public fun asUVertexConsumer ()Lgg/essential/universal/vertex/UVertexConsumer;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public fun begin (ILcom/mojang/renderpearl/api/vertex/VertexFormat;)Lgg/essential/universal/UGraphics;
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public fun begin (ILcom/mojang/blaze3d/vertex/VertexFormat;)Lgg/essential/universal/UGraphics;
 	public fun begin (ILgg/essential/universal/UGraphics$CommonVertexFormats;)Lgg/essential/universal/UGraphics;
-	@26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public fun beginWithActiveShader (Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/renderpearl/api/vertex/VertexFormat;)Lgg/essential/universal/UGraphics;
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge
 	public fun beginRenderLayer (Lnet/minecraft/client/renderer/rendertype/RenderType;)Lgg/essential/universal/UGraphics;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.3-fabric,1.21.4-fabric
 	public fun begin (ILnet/minecraft/client/render/VertexFormat;)Lgg/essential/universal/UGraphics;
@@ -120,10 +124,12 @@ public class gg/essential/universal/UGraphics {
 	public fun begin (ILnet/minecraft/client/renderer/vertex/VertexFormat;)Lgg/essential/universal/UGraphics;
 	@1.16.2-forge,1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public fun beginRenderLayer (Lnet/minecraft/client/renderer/RenderType;)Lgg/essential/universal/UGraphics;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public fun beginWithActiveShader (Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;)Lgg/essential/universal/UGraphics;
 	public fun beginWithActiveShader (Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;)Lgg/essential/universal/UGraphics;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public fun beginWithDefaultShader (Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/renderpearl/api/vertex/VertexFormat;)Lgg/essential/universal/UGraphics;
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public fun beginWithDefaultShader (Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;)Lgg/essential/universal/UGraphics;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.3-fabric,1.21.4-fabric
 	public fun beginWithActiveShader (Lgg/essential/universal/UGraphics$DrawMode;Lnet/minecraft/client/render/VertexFormat;)Lgg/essential/universal/UGraphics;
@@ -136,9 +142,9 @@ public class gg/essential/universal/UGraphics {
 	public fun beginWithDefaultShader (Lgg/essential/universal/UGraphics$DrawMode;Lnet/minecraft/client/renderer/vertex/VertexFormat;)Lgg/essential/universal/UGraphics;
 	public static fun bindTexture (I)V
 	public static fun bindTexture (II)V
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static fun bindTexture (ILnet/minecraft/resources/Identifier;)V
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static fun bindTexture (Lnet/minecraft/resources/Identifier;)V
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public static fun bindTexture (ILnet/minecraft/resources/ResourceLocation;)V
@@ -192,11 +198,13 @@ public class gg/essential/universal/UGraphics {
 	public fun endVertex ()Lgg/essential/universal/UGraphics;
 	public static fun getActiveTexture ()I
 	public static fun getCharWidth (C)F
+	public static fun getDevice ()Lgg/essential/universal/render/UGpuDevice;
 	public static fun getEmptyTexture ()Lgg/essential/universal/utils/ReleasedDynamicTexture;
 	public static fun getFontHeight ()I
 	public static fun getFromTessellator ()Lgg/essential/universal/UGraphics;
+	public static fun getPlatformAdapter ()Lgg/essential/universal/render/UGpuPlatformAdapter;
 	public static fun getStringWidth (Ljava/lang/String;)I
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge
 	public static fun getTessellator ()Lcom/mojang/blaze3d/vertex/Tesselator;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static fun getTessellator ()Lnet/minecraft/client/render/Tessellator;
@@ -257,7 +265,9 @@ public final class gg/essential/universal/UGraphics$CommonVertexFormats : java/l
 	public static final field POSITION_TEXTURE_COLOR_LIGHT Lgg/essential/universal/UGraphics$CommonVertexFormats;
 	public static final field POSITION_TEXTURE_COLOR_NORMAL Lgg/essential/universal/UGraphics$CommonVertexFormats;
 	public static final field POSITION_TEXTURE_LIGHT_COLOR Lgg/essential/universal/UGraphics$CommonVertexFormats;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public final field mc Lcom/mojang/renderpearl/api/vertex/VertexFormat;
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public final field mc Lcom/mojang/blaze3d/vertex/VertexFormat;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.3-fabric,1.21.4-fabric
 	public final field mc Lnet/minecraft/client/render/VertexFormat;
@@ -275,16 +285,20 @@ public final class gg/essential/universal/UGraphics$DrawMode : java/lang/Enum {
 	public static final field TRIANGLE_FAN Lgg/essential/universal/UGraphics$DrawMode;
 	public static final field TRIANGLE_STRIP Lgg/essential/universal/UGraphics$DrawMode;
 	public final field glMode I
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public final field mcMode Lcom/mojang/renderpearl/api/pipeline/PrimitiveTopology;
+	@26.2-fabric,26.2-forge,26.2-neoforge
+	public final field mcMode Lcom/mojang/blaze3d/PrimitiveTopology;
 	@1.21.11-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public final field mcMode Lcom/mojang/blaze3d/vertex/VertexFormat$DrawMode;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge
 	public final field mcMode Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;
 	@1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.3-fabric,1.21.4-fabric
 	public final field mcMode Lnet/minecraft/client/render/VertexFormat$DrawMode;
 	@1.12.2-forge,1.16.2-fabric,1.16.2-forge,1.8.9-forge
 	public final field mcMode I
 	public static fun fromGl (I)Lgg/essential/universal/UGraphics$DrawMode;
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge
 	public static fun fromRenderLayer (Lnet/minecraft/client/renderer/rendertype/RenderType;)Lgg/essential/universal/UGraphics$DrawMode;
 	@1.16.2-forge,1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public static fun fromRenderLayer (Lnet/minecraft/client/renderer/RenderType;)Lgg/essential/universal/UGraphics$DrawMode;
@@ -358,9 +372,9 @@ public class gg/essential/universal/UGraphics$Globals {
 
 public final class gg/essential/universal/UGuiButton {
 	public static final field INSTANCE Lgg/essential/universal/UGuiButton;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getX (Lnet/minecraft/client/gui/components/AbstractWidget;)I
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getY (Lnet/minecraft/client/gui/components/AbstractWidget;)I
 	@1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static final fun getX (Lnet/minecraft/client/gui/widget/ClickableWidget;)I
@@ -387,7 +401,7 @@ public final class gg/essential/universal/UI18n {
 
 public final class gg/essential/universal/UImage {
 	public static final field Companion Lgg/essential/universal/UImage$Companion;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun <init> (Lcom/mojang/blaze3d/platform/NativeImage;)V
 	@1.16.2-forge
 	public fun <init> (Lnet/minecraft/client/renderer/texture/NativeImage;)V
@@ -398,7 +412,7 @@ public final class gg/essential/universal/UImage {
 	public final fun copy ()Lgg/essential/universal/UImage;
 	public final fun copyFrom (Lgg/essential/universal/UImage;)V
 	public final fun getHeight ()I
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun getNativeImage ()Lcom/mojang/blaze3d/platform/NativeImage;
 	@1.16.2-forge
 	public final fun getNativeImage ()Lnet/minecraft/client/renderer/texture/NativeImage;
@@ -529,10 +543,9 @@ public final class gg/essential/universal/UKeyboard {
 	public static final field KEY_Y I
 	public static final field KEY_Z I
 	public static final fun allowRepeatEvents (Z)V
-	public static final fun getKeyModifiers ()Lgg/essential/universal/UKeyboard$Modifiers;
 	public static final fun getKeyName (I)Ljava/lang/String;
 	public static final fun getKeyName (II)Ljava/lang/String;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getKeyName (Lnet/minecraft/client/KeyMapping;)Ljava/lang/String;
 	@1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static final fun getKeyName (Lnet/minecraft/client/option/KeyBinding;)Ljava/lang/String;
@@ -542,8 +555,6 @@ public final class gg/essential/universal/UKeyboard {
 	public static final fun getKeyName (Lnet/minecraft/client/settings/KeyBinding;)Ljava/lang/String;
 	public static final fun getModifiers ()Lgg/essential/universal/UKeyboard$Modifiers;
 	public static final fun isAltKeyDown ()Z
-	public static final fun isCommandKeyDown ()Z
-	public static final fun isControlKeyDown ()Z
 	public static final fun isCtrlKeyDown ()Z
 	public static final fun isEnterKey (I)Z
 	public static final fun isKeyComboCtrlA (I)Z
@@ -554,27 +565,25 @@ public final class gg/essential/universal/UKeyboard {
 	public static final fun isKeyComboCtrlY (I)Z
 	public static final fun isKeyComboCtrlZ (I)Z
 	public static final fun isKeyDown (I)Z
-	public static final fun isOSModifierKeyDown ()Z
 	public static final fun isShiftKeyDown ()Z
+	public final fun setTextInputArea (IIII)V
+	public final fun startTextInput (Ljava/lang/Object;)V
+	public final fun stopTextInput ()V
+	public final fun stopTextInput (Ljava/lang/Object;)V
 }
 
 public final class gg/essential/universal/UKeyboard$Modifiers {
 	public fun <init> (ZZZ)V
-	public fun <init> (ZZZZ)V
 	public final fun component1 ()Z
 	public final fun component2 ()Z
 	public final fun component3 ()Z
-	public final fun component4 ()Z
-	public final fun copy (ZZZZ)Lgg/essential/universal/UKeyboard$Modifiers;
-	public static synthetic fun copy$default (Lgg/essential/universal/UKeyboard$Modifiers;ZZZZILjava/lang/Object;)Lgg/essential/universal/UKeyboard$Modifiers;
+	public final fun copy (ZZZ)Lgg/essential/universal/UKeyboard$Modifiers;
+	public static synthetic fun copy$default (Lgg/essential/universal/UKeyboard$Modifiers;ZZZILjava/lang/Object;)Lgg/essential/universal/UKeyboard$Modifiers;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public final fun isAlt ()Z
 	public final fun isCtrl ()Z
-	public final fun isOnlyPlatformModifierActive ()Z
-	public final fun isPlatformModifierActive ()Z
 	public final fun isShift ()Z
-	public final fun isSuper ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -590,9 +599,9 @@ public final class gg/essential/universal/UMatrixStack {
 	public static final field Companion Lgg/essential/universal/UMatrixStack$Companion;
 	public static final field UNIT Lgg/essential/universal/UMatrixStack;
 	public fun <init> ()V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack$Pose;)V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;)V
 	@1.16.2-forge
 	public fun <init> (Lcom/mojang/blaze3d/matrix/MatrixStack$Entry;)V
@@ -602,12 +611,12 @@ public final class gg/essential/universal/UMatrixStack {
 	public fun <init> (Lnet/minecraft/client/util/math/MatrixStack$Entry;)V
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public fun <init> (Lnet/minecraft/client/util/math/MatrixStack;)V
-	@1.21.11-fabric,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun <init> (Lorg/joml/Matrix3x2f;)V
 	public final fun applyToGlobalState ()V
 	public final fun fork ()Lgg/essential/universal/UMatrixStack;
 	public final fun isEmpty ()Z
-	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun multiply (Lorg/joml/Quaternionf;)V
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge
 	public final fun multiply (Lcom/mojang/math/Quaternion;)V
@@ -630,11 +639,11 @@ public final class gg/essential/universal/UMatrixStack {
 	public final fun runWithGlobalState (Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
 	public final fun scale (DDD)V
 	public final fun scale (FFF)V
-	@1.21.11-fabric,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun to3x2Joml (Lorg/joml/Matrix3x2f;)Lorg/joml/Matrix3x2f;
-	@1.21.11-fabric,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static synthetic fun to3x2Joml$default (Lgg/essential/universal/UMatrixStack;Lorg/joml/Matrix3x2f;ILjava/lang/Object;)Lorg/joml/Matrix3x2f;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun toMC ()Lcom/mojang/blaze3d/vertex/PoseStack;
 	@1.16.2-forge
 	public final fun toMC ()Lcom/mojang/blaze3d/matrix/MatrixStack;
@@ -655,15 +664,15 @@ public final class gg/essential/universal/UMatrixStack$Compat {
 }
 
 public final class gg/essential/universal/UMatrixStack$Entry {
-	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun <init> (Lorg/joml/Matrix4f;Lorg/joml/Matrix3f;)V
-	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun component1 ()Lorg/joml/Matrix4f;
-	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun component2 ()Lorg/joml/Matrix3f;
-	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun copy (Lorg/joml/Matrix4f;Lorg/joml/Matrix3f;)Lgg/essential/universal/UMatrixStack$Entry;
-	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static synthetic fun copy$default (Lgg/essential/universal/UMatrixStack$Entry;Lorg/joml/Matrix4f;Lorg/joml/Matrix3f;ILjava/lang/Object;)Lgg/essential/universal/UMatrixStack$Entry;
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge
 	public fun <init> (Lcom/mojang/math/Matrix4f;Lcom/mojang/math/Matrix3f;)V
@@ -707,7 +716,7 @@ public final class gg/essential/universal/UMatrixStack$Entry {
 	public static synthetic fun copy$default (Lgg/essential/universal/UMatrixStack$Entry;Lorg/lwjgl/util/vector/Matrix4f;Lorg/lwjgl/util/vector/Matrix3f;ILjava/lang/Object;)Lgg/essential/universal/UMatrixStack$Entry;
 	public final fun deepCopy ()Lgg/essential/universal/UMatrixStack$Entry;
 	public fun equals (Ljava/lang/Object;)Z
-	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun getModel ()Lorg/joml/Matrix4f;
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge
 	public final fun getModel ()Lcom/mojang/math/Matrix4f;
@@ -718,7 +727,7 @@ public final class gg/essential/universal/UMatrixStack$Entry {
 	@1.12.2-forge,1.8.9-forge
 	public final fun getModel ()Lorg/lwjgl/util/vector/Matrix4f;
 	public final fun getModelAsArray ()[F
-	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun getNormal ()Lorg/joml/Matrix3f;
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge
 	public final fun getNormal ()Lcom/mojang/math/Matrix3f;
@@ -729,7 +738,7 @@ public final class gg/essential/universal/UMatrixStack$Entry {
 	@1.12.2-forge,1.8.9-forge
 	public final fun getNormal ()Lorg/lwjgl/util/vector/Matrix3f;
 	public fun hashCode ()I
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun toMCStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
 	@1.16.2-forge
 	public final fun toMCStack ()Lcom/mojang/blaze3d/matrix/MatrixStack;
@@ -741,7 +750,7 @@ public final class gg/essential/universal/UMatrixStack$Entry {
 public final class gg/essential/universal/UMinecraft {
 	public static final field INSTANCE Lgg/essential/universal/UMinecraft;
 	public static final field isRunningOnMac Z
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getChatGUI ()Lnet/minecraft/client/gui/components/ChatComponent;
 	@1.16.2-forge
 	public static final fun getChatGUI ()Lnet/minecraft/client/gui/NewChatGui;
@@ -750,7 +759,7 @@ public final class gg/essential/universal/UMinecraft {
 	@1.12.2-forge,1.8.9-forge
 	public static final fun getChatGUI ()Lnet/minecraft/client/gui/GuiNewChat;
 	public static final fun getCurrentScreenObj ()Ljava/lang/Object;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getFontRenderer ()Lnet/minecraft/client/gui/Font;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static final fun getFontRenderer ()Lnet/minecraft/client/font/TextRenderer;
@@ -767,13 +776,13 @@ public final class gg/essential/universal/UMinecraft {
 	public static final fun getSettings ()Lnet/minecraft/client/option/GameOptions;
 	@1.16.2-fabric
 	public static final fun getSettings ()Lnet/minecraft/client/options/GameOptions;
-	@1.12.2-forge,1.16.2-forge,1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,1.8.9-forge,26.1-fabric
+	@1.12.2-forge,1.16.2-forge,1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,1.8.9-forge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getMinecraft ()Lnet/minecraft/client/Minecraft;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getNetHandler ()Lnet/minecraft/client/multiplayer/ClientPacketListener;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getPlayer ()Lnet/minecraft/client/player/LocalPlayer;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getSettings ()Lnet/minecraft/client/Options;
 	@1.16.2-forge
 	public static final fun getNetHandler ()Lnet/minecraft/client/network/play/ClientPlayNetHandler;
@@ -788,7 +797,7 @@ public final class gg/essential/universal/UMinecraft {
 	@1.12.2-forge,1.8.9-forge
 	public static final fun getSettings ()Lnet/minecraft/client/settings/GameSettings;
 	public static final fun getTime ()J
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getWorld ()Lnet/minecraft/client/multiplayer/ClientLevel;
 	@1.16.2-fabric,1.16.2-forge,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static final fun getWorld ()Lnet/minecraft/client/world/ClientWorld;
@@ -801,6 +810,8 @@ public final class gg/essential/universal/UMinecraft {
 
 public final class gg/essential/universal/UMouse {
 	public static final field INSTANCE Lgg/essential/universal/UMouse;
+	public final fun buttonGlfwToSdl (I)I
+	public final fun buttonSdlToGlfw (I)I
 	public static final fun getScaledX ()D
 	public static final fun getScaledY ()D
 	public static final fun getTrueX ()D
@@ -825,7 +836,7 @@ public final class gg/essential/universal/UPacket {
 	public static final fun sendActionBarMessage (Lgg/essential/universal/wrappers/message/UTextComponent;)V
 	@1.8.9-forge
 	public static final fun sendActionBarMessage (Lnet/minecraft/util/IChatComponent;)V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun sendActionBarMessage (Lnet/minecraft/network/chat/Component;)V
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static final fun sendActionBarMessage (Lnet/minecraft/text/Text;)V
@@ -835,7 +846,7 @@ public final class gg/essential/universal/UPacket {
 	public static final fun sendChatMessage (Lgg/essential/universal/wrappers/message/UTextComponent;)V
 	@1.8.9-forge
 	public static final fun sendChatMessage (Lnet/minecraft/util/IChatComponent;)V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun sendChatMessage (Lnet/minecraft/network/chat/Component;)V
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static final fun sendChatMessage (Lnet/minecraft/text/Text;)V
@@ -854,7 +865,7 @@ public final class gg/essential/universal/UResolution {
 	public static final fun getWindowWidth ()I
 }
 
-@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 public abstract class gg/essential/universal/UScreen : net/minecraft/client/gui/screens/Screen {
 	public static final field Companion Lgg/essential/universal/UScreen$Companion;
 	public fun <init> ()V
@@ -864,32 +875,31 @@ public abstract class gg/essential/universal/UScreen : net/minecraft/client/gui/
 	public fun <init> (ZILjava/lang/String;)V
 	public synthetic fun <init> (ZILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (ZLgg/essential/universal/GuiScale;)V
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun charTyped (Lnet/minecraft/client/input/CharacterEvent;)Z
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public final fun charTyped (CI)Z
 	public static final fun displayScreen (Lnet/minecraft/client/gui/screens/Screen;)V
-	@26.1-fabric
+	@26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun extractBackground (Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
-	@26.1-fabric
+	@26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun extractRenderState (Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
 	public static final fun getCurrentScreen ()Lnet/minecraft/client/gui/screens/Screen;
-	protected final fun getInputHandler ()Lgg/essential/universal/UScreen$InputHandler;
 	public fun getNewGuiScale ()I
 	public final fun getRestoreCurrentGuiOnClose ()Z
 	public fun getTitle ()Lnet/minecraft/network/chat/Component;
 	public fun getUnlocalizedName ()Ljava/lang/String;
 	protected final fun init ()V
 	public fun initScreen (II)V
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun keyPressed (Lnet/minecraft/client/input/KeyEvent;)Z
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun keyReleased (Lnet/minecraft/client/input/KeyEvent;)Z
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun mouseClicked (Lnet/minecraft/client/input/MouseButtonEvent;Z)Z
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun mouseDragged (Lnet/minecraft/client/input/MouseButtonEvent;DD)Z
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun mouseReleased (Lnet/minecraft/client/input/MouseButtonEvent;)Z
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public final fun keyPressed (III)Z
@@ -901,7 +911,7 @@ public abstract class gg/essential/universal/UScreen : net/minecraft/client/gui/
 	public final fun mouseDragged (DDIDD)Z
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public final fun mouseReleased (DDI)Z
-	@1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun mouseScrolled (DDDD)Z
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge
 	public final fun mouseScrolled (DDD)Z
@@ -920,9 +930,9 @@ public abstract class gg/essential/universal/UScreen : net/minecraft/client/gui/
 	public fun onScreenClose ()V
 	public fun onTick ()V
 	public final fun removed ()V
-	@1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
+	@1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public final fun render (Lnet/minecraft/client/gui/GuiGraphics;IIF)V
-	@1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
+	@1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public final fun renderBackground (Lnet/minecraft/client/gui/GuiGraphics;IIF)V
 	@1.20.1-forge
 	public final fun renderBackground (Lnet/minecraft/client/gui/GuiGraphics;)V
@@ -933,11 +943,11 @@ public abstract class gg/essential/universal/UScreen : net/minecraft/client/gui/
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge
 	public final fun renderBackground (Lcom/mojang/blaze3d/vertex/PoseStack;I)V
 	public final fun restorePreviousScreen ()V
-	protected final fun setInputHandler (Lgg/essential/universal/UScreen$InputHandler;)V
 	public fun setNewGuiScale (I)V
 	public fun setUnlocalizedName (Ljava/lang/String;)V
 	public final fun tick ()V
-	public final fun uSuperInputHandler ()Lgg/essential/universal/UScreen$InputHandler;
+	public fun uCreateRenderer ()Lgg/essential/universal/UScreen$Renderer;
+	public fun uExtractRenderState (IIF)Lgg/essential/universal/UScreen$RenderState;
 	public fun updateGuiScale ()V
 }
 
@@ -957,7 +967,6 @@ public abstract class gg/essential/universal/UScreen : net/minecraft/client/gui/
 	public final fun charTyped (CI)Z
 	public static final fun displayScreen (Lnet/minecraft/client/gui/screen/Screen;)V
 	public static final fun getCurrentScreen ()Lnet/minecraft/client/gui/screen/Screen;
-	protected final fun getInputHandler ()Lgg/essential/universal/UScreen$InputHandler;
 	public fun getNewGuiScale ()I
 	public final fun getRestoreCurrentGuiOnClose ()Z
 	@1.16.2-forge
@@ -1026,11 +1035,11 @@ public abstract class gg/essential/universal/UScreen : net/minecraft/client/gui/
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric
 	public final fun renderBackground (Lnet/minecraft/client/util/math/MatrixStack;I)V
 	public final fun restorePreviousScreen ()V
-	protected final fun setInputHandler (Lgg/essential/universal/UScreen$InputHandler;)V
 	public fun setNewGuiScale (I)V
 	public fun setUnlocalizedName (Ljava/lang/String;)V
 	public final fun tick ()V
-	public final fun uSuperInputHandler ()Lgg/essential/universal/UScreen$InputHandler;
+	public fun uCreateRenderer ()Lgg/essential/universal/UScreen$Renderer;
+	public fun uExtractRenderState (IIF)Lgg/essential/universal/UScreen$RenderState;
 	public fun updateGuiScale ()V
 }
 
@@ -1048,7 +1057,6 @@ public abstract class gg/essential/universal/UScreen : net/minecraft/client/gui/
 	public final fun drawScreen (IIF)V
 	public final fun drawWorldBackground (I)V
 	public static final fun getCurrentScreen ()Lnet/minecraft/client/gui/GuiScreen;
-	protected final fun getInputHandler ()Lgg/essential/universal/UScreen$InputHandler;
 	public fun getNewGuiScale ()I
 	public final fun getRestoreCurrentGuiOnClose ()Z
 	public fun getUnlocalizedName ()Ljava/lang/String;
@@ -1075,18 +1083,18 @@ public abstract class gg/essential/universal/UScreen : net/minecraft/client/gui/
 	public fun onScreenClose ()V
 	public fun onTick ()V
 	public final fun restorePreviousScreen ()V
-	protected final fun setInputHandler (Lgg/essential/universal/UScreen$InputHandler;)V
 	public fun setNewGuiScale (I)V
 	public fun setUnlocalizedName (Ljava/lang/String;)V
-	public final fun uSuperInputHandler ()Lgg/essential/universal/UScreen$InputHandler;
+	public fun uCreateRenderer ()Lgg/essential/universal/UScreen$Renderer;
+	public fun uExtractRenderState (IIF)Lgg/essential/universal/UScreen$RenderState;
 	public fun updateGuiScale ()V
 	public final fun updateScreen ()V
 }
 
 public final class gg/essential/universal/UScreen$Companion {
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun displayScreen (Lnet/minecraft/client/gui/screens/Screen;)V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun getCurrentScreen ()Lnet/minecraft/client/gui/screens/Screen;
 	@1.16.2-fabric,1.16.2-forge,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public final fun displayScreen (Lnet/minecraft/client/gui/screen/Screen;)V
@@ -1096,17 +1104,15 @@ public final class gg/essential/universal/UScreen$Companion {
 	public final fun displayScreen (Lnet/minecraft/client/gui/GuiScreen;)V
 	@1.12.2-forge,1.8.9-forge
 	public final fun getCurrentScreen ()Lnet/minecraft/client/gui/GuiScreen;
+	public final fun isRendererRequired ()Z
 }
 
-public abstract interface class gg/essential/universal/UScreen$InputHandler {
-	public fun uCharTyped (I)Z
-	public fun uKeyPressed (IILgg/essential/universal/UKeyboard$Modifiers;)Z
-	public fun uKeyReleased (IILgg/essential/universal/UKeyboard$Modifiers;)Z
-	public fun uMouseClicked (DDILgg/essential/universal/UKeyboard$Modifiers;)Z
-	public fun uMouseDragged (DDILgg/essential/universal/UKeyboard$Modifiers;)Z
-	public fun uMouseReleased (DDILgg/essential/universal/UKeyboard$Modifiers;)Z
-	public fun uMouseScrolled (DDDD)Z
-	public abstract fun uSuperInputHandler ()Lgg/essential/universal/UScreen$InputHandler;
+public abstract interface class gg/essential/universal/UScreen$RenderState {
+	public abstract fun getBackground ()Z
+}
+
+public abstract interface class gg/essential/universal/UScreen$Renderer : java/lang/AutoCloseable {
+	public abstract fun render (Lgg/essential/universal/UScreen$RenderState;)Lgg/essential/universal/render/UGpuTextureView;
 }
 
 public final class gg/essential/universal/USound {
@@ -1119,11 +1125,11 @@ public final class gg/essential/universal/USound {
 	public final fun playPlingSound ()V
 	@1.8.9-forge
 	public final fun playSoundStatic (Lnet/minecraft/util/ResourceLocation;FF)V
-	@1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun playSoundStatic (Lnet/minecraft/core/Holder;FF)V
 	@1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public final fun playSoundStatic (Lnet/minecraft/registry/entry/RegistryEntry;FF)V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun playSoundStatic (Lnet/minecraft/sounds/SoundEvent;FF)V
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public final fun playSoundStatic (Lnet/minecraft/sound/SoundEvent;FF)V
@@ -1135,29 +1141,321 @@ public abstract interface class gg/essential/universal/render/DrawCallBuilder {
 	public abstract fun noScissor ()Lgg/essential/universal/render/DrawCallBuilder;
 	public abstract fun scissor (IIII)Lgg/essential/universal/render/DrawCallBuilder;
 	public abstract fun texture (II)Lgg/essential/universal/render/DrawCallBuilder;
+	public abstract fun texture (ILgg/essential/universal/render/UGpuTextureView;Lgg/essential/universal/render/UGpuSampler;)Lgg/essential/universal/render/DrawCallBuilder;
 	public abstract fun texture (Ljava/lang/String;I)Lgg/essential/universal/render/DrawCallBuilder;
+	public abstract fun texture (Ljava/lang/String;Lgg/essential/universal/render/UGpuTextureView;Lgg/essential/universal/render/UGpuSampler;)Lgg/essential/universal/render/DrawCallBuilder;
 	public abstract fun uniform (Ljava/lang/String;[F)Lgg/essential/universal/render/DrawCallBuilder;
 	public abstract fun uniform (Ljava/lang/String;[I)Lgg/essential/universal/render/DrawCallBuilder;
 }
 
+public abstract interface class gg/essential/universal/render/SharedIndexBuffer {
+	public abstract fun invoke (I)Lkotlin/Pair;
+}
+
+public final class gg/essential/universal/render/SharedIndexBuffers {
+	public static final field INSTANCE Lgg/essential/universal/render/SharedIndexBuffers;
+	public final fun getQuads ()Lgg/essential/universal/render/SharedIndexBuffer;
+	public final fun getSequential ()Lgg/essential/universal/render/SharedIndexBuffer;
+	public final fun getTriangleFan ()Lgg/essential/universal/render/SharedIndexBuffer;
+}
+
+public abstract interface class gg/essential/universal/render/UGpuBuffer : java/io/Closeable {
+	public abstract fun getSize ()J
+	public abstract fun isClosed ()Z
+	public fun slice (JJ)Lgg/essential/universal/render/UGpuBufferSlice;
+	public static synthetic fun slice$default (Lgg/essential/universal/render/UGpuBuffer;JJILjava/lang/Object;)Lgg/essential/universal/render/UGpuBufferSlice;
+}
+
+public final class gg/essential/universal/render/UGpuBuffer$Usage {
+	public static final field Companion Lgg/essential/universal/render/UGpuBuffer$Usage$Companion;
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun contains (Lgg/essential/universal/render/UGpuBuffer$Usage;)Z
+	public final fun copy (I)Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public static synthetic fun copy$default (Lgg/essential/universal/render/UGpuBuffer$Usage;IILjava/lang/Object;)Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBits ()I
+	public fun hashCode ()I
+	public final fun plus (Lgg/essential/universal/render/UGpuBuffer$Usage;)Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class gg/essential/universal/render/UGpuBuffer$Usage$Companion {
+	public final fun getCOPY_DST ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public final fun getCOPY_SRC ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public final fun getHINT_CLIENT_STORAGE ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public final fun getINDEX ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public final fun getINDIRECT_PARAMETERS ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public final fun getMAP_READ ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public final fun getMAP_WRITE ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public final fun getUNIFORM ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public final fun getUNIFORM_TEXEL_BUFFER ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+	public final fun getVERTEX ()Lgg/essential/universal/render/UGpuBuffer$Usage;
+}
+
+public final class gg/essential/universal/render/UGpuBufferSlice {
+	public fun <init> (Lgg/essential/universal/render/UGpuBuffer;JJ)V
+	public final fun component1 ()Lgg/essential/universal/render/UGpuBuffer;
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun copy (Lgg/essential/universal/render/UGpuBuffer;JJ)Lgg/essential/universal/render/UGpuBufferSlice;
+	public static synthetic fun copy$default (Lgg/essential/universal/render/UGpuBufferSlice;Lgg/essential/universal/render/UGpuBuffer;JJILjava/lang/Object;)Lgg/essential/universal/render/UGpuBufferSlice;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuffer ()Lgg/essential/universal/render/UGpuBuffer;
+	public final fun getOffset ()J
+	public final fun getSize ()J
+	public fun hashCode ()I
+	public final fun slice (JJ)Lgg/essential/universal/render/UGpuBufferSlice;
+	public static synthetic fun slice$default (Lgg/essential/universal/render/UGpuBufferSlice;JJILjava/lang/Object;)Lgg/essential/universal/render/UGpuBufferSlice;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class gg/essential/universal/render/UGpuDevice {
+	public abstract fun clearColor (Lgg/essential/universal/render/UGpuTexture;FFFF)V
+	public abstract fun clearDepth (Lgg/essential/universal/render/UGpuTexture;D)V
+	public abstract fun copyBufferToTexture (Lgg/essential/universal/render/UGpuBufferSlice;IIIILgg/essential/universal/render/UGpuTexture;IIIIII)V
+	public abstract fun createBuffer (Lgg/essential/universal/render/UGpuBuffer$Usage;J)Lgg/essential/universal/render/UGpuBuffer;
+	public abstract fun createBuffer (Lgg/essential/universal/render/UGpuBuffer$Usage;Ljava/nio/ByteBuffer;)Lgg/essential/universal/render/UGpuBuffer;
+	public abstract fun createFence ()Lgg/essential/universal/render/UGpuFence;
+	public abstract fun createRenderPass (Lgg/essential/universal/render/URenderPassDescriptor;)Lgg/essential/universal/render/URenderPass;
+	public abstract fun createTexture (Ljava/lang/String;Lgg/essential/universal/render/UGpuTexture$Usage;Lgg/essential/universal/render/UGpuFormat;III)Lgg/essential/universal/render/UGpuTexture;
+	public static synthetic fun createTexture$default (Lgg/essential/universal/render/UGpuDevice;Ljava/lang/String;Lgg/essential/universal/render/UGpuTexture$Usage;Lgg/essential/universal/render/UGpuFormat;IIIILjava/lang/Object;)Lgg/essential/universal/render/UGpuTexture;
+	public abstract fun createTextureView (Lgg/essential/universal/render/UGpuTexture;II)Lgg/essential/universal/render/UGpuTextureView;
+	public static synthetic fun createTextureView$default (Lgg/essential/universal/render/UGpuDevice;Lgg/essential/universal/render/UGpuTexture;IIILjava/lang/Object;)Lgg/essential/universal/render/UGpuTextureView;
+	public abstract fun getInfo ()Lgg/essential/universal/render/UGpuDevice$Info;
+	public abstract fun mapBuffer (Lgg/essential/universal/render/UGpuBufferSlice;ZZ)Lgg/essential/universal/render/UGpuDevice$MappedBuffer;
+}
+
+public abstract interface class gg/essential/universal/render/UGpuDevice$Info {
+	public abstract fun getLimits ()Lgg/essential/universal/render/UGpuDevice$Limits;
+	public abstract fun isZZeroToOne ()Z
+}
+
+public abstract interface class gg/essential/universal/render/UGpuDevice$Limits {
+	public abstract fun maxTextureSize (Lgg/essential/universal/render/UGpuFormat;)I
+}
+
+public abstract interface class gg/essential/universal/render/UGpuDevice$MappedBuffer : java/lang/AutoCloseable {
+	public abstract fun getData ()Ljava/nio/ByteBuffer;
+}
+
+public abstract interface class gg/essential/universal/render/UGpuFence : java/lang/AutoCloseable {
+	public abstract fun awaitCompletion (J)Z
+}
+
+public abstract interface class gg/essential/universal/render/UGpuFormat {
+	public static final field Companion Lgg/essential/universal/render/UGpuFormat$Companion;
+}
+
+public final class gg/essential/universal/render/UGpuFormat$Companion {
+	public final fun getDEFAULT_DEPTH ()Lgg/essential/universal/render/UGpuFormat;
+	public final fun getDEFAULT_RGBA ()Lgg/essential/universal/render/UGpuFormat;
+}
+
+public abstract interface class gg/essential/universal/render/UGpuPlatformAdapter {
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public abstract fun buffer (Lcom/mojang/renderpearl/api/buffers/GpuBuffer;)Lgg/essential/universal/render/UGpuBuffer;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public abstract fun buffer (Lgg/essential/universal/render/UGpuBuffer;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public abstract fun bufferSlice (Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)Lgg/essential/universal/render/UGpuBufferSlice;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public abstract fun bufferSlice (Lgg/essential/universal/render/UGpuBufferSlice;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
+	public abstract fun buffer (Lcom/mojang/blaze3d/buffers/GpuBuffer;)Lgg/essential/universal/render/UGpuBuffer;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
+	public abstract fun buffer (Lgg/essential/universal/render/UGpuBuffer;)Lcom/mojang/blaze3d/buffers/GpuBuffer;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
+	public abstract fun bufferSlice (Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)Lgg/essential/universal/render/UGpuBufferSlice;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
+	public abstract fun bufferSlice (Lgg/essential/universal/render/UGpuBufferSlice;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+	@1.12.2-forge,1.16.2-fabric,1.16.2-forge,1.17.1-fabric,1.17.1-forge,1.18.1-fabric,1.18.1-forge,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.2-forge,1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.8.9-forge
+	public abstract fun buffer (ILgg/essential/universal/render/UGpuBuffer$Usage;J)Lgg/essential/universal/render/UGpuBuffer;
+	@1.12.2-forge,1.16.2-fabric,1.16.2-forge,1.17.1-fabric,1.17.1-forge,1.18.1-fabric,1.18.1-forge,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.2-forge,1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.8.9-forge
+	public abstract fun buffer (Lgg/essential/universal/render/UGpuBuffer;)I
+	public abstract fun getDefaultGpuFormatDepth ()Lgg/essential/universal/render/UGpuFormat;
+	public abstract fun getDefaultGpuFormatRgba ()Lgg/essential/universal/render/UGpuFormat;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public abstract fun gpuFormat (Lcom/mojang/renderpearl/api/GpuFormat;)Lgg/essential/universal/render/UGpuFormat;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public abstract fun texture (Lcom/mojang/renderpearl/api/textures/GpuTexture;)Lgg/essential/universal/render/UGpuTexture;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public abstract fun texture (Lgg/essential/universal/render/UGpuTexture;)Lcom/mojang/renderpearl/api/textures/GpuTexture;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public abstract fun textureView (Lcom/mojang/renderpearl/api/textures/GpuTextureView;)Lgg/essential/universal/render/UGpuTextureView;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public abstract fun textureView (Lgg/essential/universal/render/UGpuTextureView;)Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+	@26.2-fabric,26.2-forge,26.2-neoforge
+	public abstract fun gpuFormat (Lcom/mojang/blaze3d/GpuFormat;)Lgg/essential/universal/render/UGpuFormat;
+	@1.12.2-forge,1.16.2-fabric,1.16.2-forge,1.17.1-fabric,1.17.1-forge,1.18.1-fabric,1.18.1-forge,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.2-forge,1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,1.8.9-forge,26.1-fabric,26.1-forge,26.1-neoforge
+	public abstract fun gpuFormat (III)Lgg/essential/universal/render/UGpuFormat;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
+	public abstract fun texture (Lcom/mojang/blaze3d/textures/GpuTexture;)Lgg/essential/universal/render/UGpuTexture;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
+	public abstract fun texture (Lgg/essential/universal/render/UGpuTexture;)Lcom/mojang/blaze3d/textures/GpuTexture;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
+	public abstract fun textureView (Lcom/mojang/blaze3d/textures/GpuTextureView;)Lgg/essential/universal/render/UGpuTextureView;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
+	public abstract fun textureView (Lgg/essential/universal/render/UGpuTextureView;)Lcom/mojang/blaze3d/textures/GpuTextureView;
+	@1.12.2-forge,1.16.2-fabric,1.16.2-forge,1.17.1-fabric,1.17.1-forge,1.18.1-fabric,1.18.1-forge,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.2-forge,1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.8.9-forge
+	public abstract fun texture (ILgg/essential/universal/render/UGpuFormat;III)Lgg/essential/universal/render/UGpuTexture;
+	@1.12.2-forge,1.16.2-fabric,1.16.2-forge,1.17.1-fabric,1.17.1-forge,1.18.1-fabric,1.18.1-forge,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.2-forge,1.19.3-fabric,1.19.3-forge,1.19.4-fabric,1.19.4-forge,1.20-fabric,1.20.1-fabric,1.20.1-forge,1.20.2-fabric,1.20.2-forge,1.20.4-fabric,1.20.4-forge,1.20.4-neoforge,1.20.6-fabric,1.20.6-forge,1.20.6-neoforge,1.21-fabric,1.21-forge,1.21-neoforge,1.21.3-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-fabric,1.21.4-forge,1.21.4-neoforge,1.8.9-forge
+	public abstract fun texture (Lgg/essential/universal/render/UGpuTexture;)I
+}
+
+public abstract interface class gg/essential/universal/render/UGpuSampler {
+	public static final field Companion Lgg/essential/universal/render/UGpuSampler$Companion;
+}
+
+public final class gg/essential/universal/render/UGpuSampler$AddressMode : java/lang/Enum {
+	public static final field CLAMP_TO_EDGE Lgg/essential/universal/render/UGpuSampler$AddressMode;
+	public static final field REPEAT Lgg/essential/universal/render/UGpuSampler$AddressMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lgg/essential/universal/render/UGpuSampler$AddressMode;
+	public static fun values ()[Lgg/essential/universal/render/UGpuSampler$AddressMode;
+}
+
+public final class gg/essential/universal/render/UGpuSampler$Companion {
+	public final fun get (Lgg/essential/universal/render/UGpuSampler$AddressMode;Lgg/essential/universal/render/UGpuSampler$AddressMode;Lgg/essential/universal/render/UGpuSampler$FilterMode;Lgg/essential/universal/render/UGpuSampler$FilterMode;Z)Lgg/essential/universal/render/UGpuSampler;
+}
+
+public final class gg/essential/universal/render/UGpuSampler$FilterMode : java/lang/Enum {
+	public static final field LINEAR Lgg/essential/universal/render/UGpuSampler$FilterMode;
+	public static final field NEAREST Lgg/essential/universal/render/UGpuSampler$FilterMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lgg/essential/universal/render/UGpuSampler$FilterMode;
+	public static fun values ()[Lgg/essential/universal/render/UGpuSampler$FilterMode;
+}
+
+public abstract interface class gg/essential/universal/render/UGpuTexture : java/io/Closeable {
+	public abstract fun getHeight ()I
+	public abstract fun getMipLevels ()I
+	public abstract fun getWidth ()I
+	public abstract fun isClosed ()Z
+}
+
+public final class gg/essential/universal/render/UGpuTexture$Usage {
+	public static final field Companion Lgg/essential/universal/render/UGpuTexture$Usage$Companion;
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun contains (Lgg/essential/universal/render/UGpuTexture$Usage;)Z
+	public final fun copy (I)Lgg/essential/universal/render/UGpuTexture$Usage;
+	public static synthetic fun copy$default (Lgg/essential/universal/render/UGpuTexture$Usage;IILjava/lang/Object;)Lgg/essential/universal/render/UGpuTexture$Usage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBits ()I
+	public fun hashCode ()I
+	public final fun plus (Lgg/essential/universal/render/UGpuTexture$Usage;)Lgg/essential/universal/render/UGpuTexture$Usage;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class gg/essential/universal/render/UGpuTexture$Usage$Companion {
+	public final fun getCOPY_DST ()Lgg/essential/universal/render/UGpuTexture$Usage;
+	public final fun getCOPY_SRC ()Lgg/essential/universal/render/UGpuTexture$Usage;
+	public final fun getRENDER_ATTACHMENT ()Lgg/essential/universal/render/UGpuTexture$Usage;
+	public final fun getTEXTURE_BINDING ()Lgg/essential/universal/render/UGpuTexture$Usage;
+}
+
+public abstract interface class gg/essential/universal/render/UGpuTextureView : java/io/Closeable {
+	public abstract fun getBaseMipLevel ()I
+	public abstract fun getMipLevels ()I
+	public abstract fun getTexture ()Lgg/essential/universal/render/UGpuTexture;
+	public abstract fun isClosed ()Z
+}
+
+public abstract interface class gg/essential/universal/render/URenderPass : java/lang/AutoCloseable {
+	public abstract fun draw (IIII)V
+	public static synthetic fun draw$default (Lgg/essential/universal/render/URenderPass;IIIIILjava/lang/Object;)V
+	public abstract fun drawIndexed (IIIII)V
+	public static synthetic fun drawIndexed$default (Lgg/essential/universal/render/URenderPass;IIIIIILjava/lang/Object;)V
+	public abstract fun indexBuffer (Lgg/essential/universal/render/UGpuBuffer;Lgg/essential/universal/render/URenderPass$IndexType;)V
+	public abstract fun modelViewMatrix ([F)V
+	public abstract fun pipeline (Lgg/essential/universal/render/URenderPipeline;)V
+	public abstract fun projectionMatrix ([F)V
+	public abstract fun scissor (IIII)V
+	public abstract fun texture (Ljava/lang/String;Lgg/essential/universal/render/UGpuTextureView;Lgg/essential/universal/render/UGpuSampler;)V
+	public abstract fun uniform (Ljava/lang/String;Lgg/essential/universal/render/UGpuBufferSlice;)V
+	public abstract fun uniform (Ljava/lang/String;[F)V
+	public abstract fun uniform (Ljava/lang/String;[I)V
+	public abstract fun vertexBuffer (ILgg/essential/universal/render/UGpuBufferSlice;)V
+}
+
+public final class gg/essential/universal/render/URenderPass$IndexType : java/lang/Enum {
+	public static final field INT Lgg/essential/universal/render/URenderPass$IndexType;
+	public static final field SHORT Lgg/essential/universal/render/URenderPass$IndexType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lgg/essential/universal/render/URenderPass$IndexType;
+	public static fun values ()[Lgg/essential/universal/render/URenderPass$IndexType;
+}
+
+public final class gg/essential/universal/render/URenderPassDescriptor {
+	public fun <init> (Ljava/util/function/Supplier;)V
+	public final fun withColorAttachment (Lgg/essential/universal/render/UGpuTextureView;Lgg/essential/universal/render/URenderPassDescriptor$ClearColor;)Lgg/essential/universal/render/URenderPassDescriptor;
+	public static synthetic fun withColorAttachment$default (Lgg/essential/universal/render/URenderPassDescriptor;Lgg/essential/universal/render/UGpuTextureView;Lgg/essential/universal/render/URenderPassDescriptor$ClearColor;ILjava/lang/Object;)Lgg/essential/universal/render/URenderPassDescriptor;
+	public final fun withDepthAttachment (Lgg/essential/universal/render/UGpuTextureView;Ljava/lang/Double;)Lgg/essential/universal/render/URenderPassDescriptor;
+	public static synthetic fun withDepthAttachment$default (Lgg/essential/universal/render/URenderPassDescriptor;Lgg/essential/universal/render/UGpuTextureView;Ljava/lang/Double;ILjava/lang/Object;)Lgg/essential/universal/render/URenderPassDescriptor;
+	public final fun withRenderArea (Lgg/essential/universal/render/URenderPassDescriptor$RenderArea;)Lgg/essential/universal/render/URenderPassDescriptor;
+}
+
+public final class gg/essential/universal/render/URenderPassDescriptor$ClearColor {
+	public fun <init> (FFFF)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun copy (FFFF)Lgg/essential/universal/render/URenderPassDescriptor$ClearColor;
+	public static synthetic fun copy$default (Lgg/essential/universal/render/URenderPassDescriptor$ClearColor;FFFFILjava/lang/Object;)Lgg/essential/universal/render/URenderPassDescriptor$ClearColor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()F
+	public final fun getBlue ()F
+	public final fun getGreen ()F
+	public final fun getRed ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class gg/essential/universal/render/URenderPassDescriptor$RenderArea {
+	public fun <init> (IIII)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun copy (IIII)Lgg/essential/universal/render/URenderPassDescriptor$RenderArea;
+	public static synthetic fun copy$default (Lgg/essential/universal/render/URenderPassDescriptor$RenderArea;IIIIILjava/lang/Object;)Lgg/essential/universal/render/URenderPassDescriptor$RenderArea;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+	public final fun getX ()I
+	public final fun getY ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class gg/essential/universal/render/URenderPipeline {
 	public static final field Companion Lgg/essential/universal/render/URenderPipeline$Companion;
-	@26.1-fabric
-	public synthetic fun <init> (Lnet/minecraft/resources/Identifier;Lcom/mojang/blaze3d/vertex/VertexFormat;Lcom/mojang/blaze3d/shaders/ShaderSource;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public synthetic fun <init> (Lnet/minecraft/resources/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Lcom/mojang/renderpearl/api/vertex/VertexFormat;Lcom/mojang/renderpearl/api/pipeline/ShaderSource;Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	@26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
+	public synthetic fun <init> (Lnet/minecraft/resources/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Lcom/mojang/blaze3d/vertex/VertexFormat;Lcom/mojang/blaze3d/shaders/ShaderSource;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	@1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
-	public synthetic fun <init> (Lnet/minecraft/resources/ResourceLocation;Lcom/mojang/blaze3d/vertex/VertexFormat;Ljava/util/function/BiFunction;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lnet/minecraft/resources/ResourceLocation;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Lcom/mojang/blaze3d/vertex/VertexFormat;Ljava/util/function/BiFunction;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lgg/essential/universal/render/URenderPipeline$DepthTest;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	@1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
-	public synthetic fun <init> (Lnet/minecraft/util/Identifier;Lcom/mojang/blaze3d/vertex/VertexFormat;Ljava/util/function/BiFunction;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lnet/minecraft/util/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Lcom/mojang/blaze3d/vertex/VertexFormat;Ljava/util/function/BiFunction;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lgg/essential/universal/render/URenderPipeline$DepthTest;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	@1.21.11-forge,1.21.11-neoforge
+	public synthetic fun <init> (Lnet/minecraft/resources/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Lcom/mojang/blaze3d/vertex/VertexFormat;Lcom/mojang/blaze3d/shaders/ShaderSource;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lgg/essential/universal/render/URenderPipeline$DepthTest;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	@1.21.11-fabric
-	public synthetic fun <init> (Lnet/minecraft/util/Identifier;Lcom/mojang/blaze3d/vertex/VertexFormat;Lnet/minecraft/client/gl/ShaderSourceGetter;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lnet/minecraft/util/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Lcom/mojang/blaze3d/vertex/VertexFormat;Lnet/minecraft/client/gl/ShaderSourceGetter;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lgg/essential/universal/render/URenderPipeline$DepthTest;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge
-	public synthetic fun <init> (Lnet/minecraft/resources/ResourceLocation;Lcom/mojang/blaze3d/vertex/VertexFormat;Lgg/essential/universal/render/URenderPipeline$ShaderSupplier;Lgg/essential/universal/render/ManagedGlState;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lnet/minecraft/resources/ResourceLocation;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Lcom/mojang/blaze3d/vertex/VertexFormat;Lgg/essential/universal/render/URenderPipeline$ShaderSupplier;Lgg/essential/universal/render/ManagedGlState;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.3-fabric,1.21.4-fabric
-	public synthetic fun <init> (Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/VertexFormat;Lgg/essential/universal/render/URenderPipeline$ShaderSupplier;Lgg/essential/universal/render/ManagedGlState;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lnet/minecraft/util/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Lnet/minecraft/client/render/VertexFormat;Lgg/essential/universal/render/URenderPipeline$ShaderSupplier;Lgg/essential/universal/render/ManagedGlState;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	@1.12.2-forge,1.16.2-forge,1.8.9-forge
-	public synthetic fun <init> (Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/renderer/vertex/VertexFormat;Lgg/essential/universal/render/URenderPipeline$ShaderSupplier;Lgg/essential/universal/render/ManagedGlState;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lnet/minecraft/util/ResourceLocation;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Lnet/minecraft/client/renderer/vertex/VertexFormat;Lgg/essential/universal/render/URenderPipeline$ShaderSupplier;Lgg/essential/universal/render/ManagedGlState;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCommonVertexFormat ()Lgg/essential/universal/UGraphics$CommonVertexFormats;
+	public final fun getDrawMode ()Lgg/essential/universal/UGraphics$DrawMode;
 	public fun toString ()Ljava/lang/String;
-	@1.21.11-fabric,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public static final fun wrap (Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lgg/essential/universal/render/URenderPipeline;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public static final fun wrap (Lcom/mojang/blaze3d/pipeline/RenderPipeline;)Lgg/essential/universal/render/URenderPipeline;
 }
 
@@ -1191,10 +1489,14 @@ public final class gg/essential/universal/render/URenderPipeline$ColorLogic : ja
 }
 
 public final class gg/essential/universal/render/URenderPipeline$Companion {
-	@26.1-fabric
-	public final fun builder (Lnet/minecraft/resources/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;Ljava/util/List;Ljava/util/Map;)Lgg/essential/universal/render/URenderPipeline$Builder;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public final fun builder (Lnet/minecraft/resources/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/renderpearl/api/vertex/VertexFormat;Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;Ljava/util/List;)Lgg/essential/universal/render/URenderPipeline$Builder;
+	@26.2-fabric,26.2-forge,26.2-neoforge
+	public final fun builder (Lnet/minecraft/resources/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;Ljava/util/List;)Lgg/essential/universal/render/URenderPipeline$Builder;
 	@1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public final fun builder (Lnet/minecraft/resources/ResourceLocation;Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Ljava/util/List;Ljava/util/Map;)Lgg/essential/universal/render/URenderPipeline$Builder;
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge
+	public final fun builder (Lnet/minecraft/resources/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;Ljava/util/List;Ljava/util/Map;)Lgg/essential/universal/render/URenderPipeline$Builder;
 	@1.21.11-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public final fun builder (Lnet/minecraft/util/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;Lnet/minecraft/util/Identifier;Lnet/minecraft/util/Identifier;Ljava/util/List;Ljava/util/Map;)Lgg/essential/universal/render/URenderPipeline$Builder;
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge
@@ -1206,7 +1508,9 @@ public final class gg/essential/universal/render/URenderPipeline$Companion {
 	@1.21.3-fabric,1.21.4-fabric
 	public final fun builder (Lnet/minecraft/util/Identifier;Lgg/essential/universal/UGraphics$DrawMode;Lnet/minecraft/client/render/VertexFormat;Lnet/minecraft/client/gl/ShaderProgramKey;)Lgg/essential/universal/render/URenderPipeline$Builder;
 	public final fun builderWithDefaultShader (Ljava/lang/String;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;)Lgg/essential/universal/render/URenderPipeline$Builder;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public final fun builderWithLegacyShader (Ljava/lang/String;Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/renderpearl/api/vertex/VertexFormat;Ljava/lang/String;Ljava/lang/String;)Lgg/essential/universal/render/URenderPipeline$Builder;
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public final fun builderWithLegacyShader (Ljava/lang/String;Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;Ljava/lang/String;Ljava/lang/String;)Lgg/essential/universal/render/URenderPipeline$Builder;
 	public final fun builderWithLegacyShader (Ljava/lang/String;Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;Ljava/lang/String;Ljava/lang/String;)Lgg/essential/universal/render/URenderPipeline$Builder;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.3-fabric,1.21.4-fabric
@@ -1214,7 +1518,9 @@ public final class gg/essential/universal/render/URenderPipeline$Companion {
 	@1.12.2-forge,1.16.2-forge,1.8.9-forge
 	public final fun builderWithLegacyShader (Ljava/lang/String;Lgg/essential/universal/UGraphics$DrawMode;Lnet/minecraft/client/renderer/vertex/VertexFormat;Ljava/lang/String;Ljava/lang/String;)Lgg/essential/universal/render/URenderPipeline$Builder;
 	public final fun isRequired ()Z
-	@1.21.11-fabric,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public final fun wrap (Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lgg/essential/universal/render/URenderPipeline;
+	@1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public final fun wrap (Lcom/mojang/blaze3d/pipeline/RenderPipeline;)Lgg/essential/universal/render/URenderPipeline;
 }
 
@@ -1223,11 +1529,43 @@ public final class gg/essential/universal/render/URenderPipeline$DepthTest : jav
 	public static final field Disabled Lgg/essential/universal/render/URenderPipeline$DepthTest;
 	public static final field Equal Lgg/essential/universal/render/URenderPipeline$DepthTest;
 	public static final field Greater Lgg/essential/universal/render/URenderPipeline$DepthTest;
+	public static final field GreaterOrEqual Lgg/essential/universal/render/URenderPipeline$DepthTest;
 	public static final field Less Lgg/essential/universal/render/URenderPipeline$DepthTest;
 	public static final field LessOrEqual Lgg/essential/universal/render/URenderPipeline$DepthTest;
+	public static final field Never Lgg/essential/universal/render/URenderPipeline$DepthTest;
+	public static final field NotEqual Lgg/essential/universal/render/URenderPipeline$DepthTest;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lgg/essential/universal/render/URenderPipeline$DepthTest;
 	public static fun values ()[Lgg/essential/universal/render/URenderPipeline$DepthTest;
+}
+
+public final class gg/essential/universal/render/font/UFontRenderer : java/lang/AutoCloseable {
+	public fun <init> ()V
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
+	public fun <init> (Lnet/minecraft/client/gui/Font;)V
+	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
+	public fun <init> (Lnet/minecraft/client/font/TextRenderer;)V
+	@1.12.2-forge,1.16.2-forge,1.8.9-forge
+	public fun <init> (Lnet/minecraft/client/gui/FontRenderer;)V
+	public fun close ()V
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
+	public final fun getMc ()Lnet/minecraft/client/gui/Font;
+	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
+	public final fun getMc ()Lnet/minecraft/client/font/TextRenderer;
+	@1.12.2-forge,1.16.2-forge,1.8.9-forge
+	public final fun getMc ()Lnet/minecraft/client/gui/FontRenderer;
+	public final fun render (Lgg/essential/universal/render/UGpuTextureView;Ljava/util/List;)V
+}
+
+public final class gg/essential/universal/render/font/UFontRenderer$Text {
+	public fun <init> (IIFLjava/lang/String;IZLjava/lang/Integer;)V
+	public final fun getColor ()I
+	public final fun getScale ()F
+	public final fun getShadow ()Z
+	public final fun getShadowColor ()Ljava/lang/Integer;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getX ()I
+	public final fun getY ()I
 }
 
 public final class gg/essential/universal/shader/BlendState {
@@ -1389,6 +1727,8 @@ public final class gg/essential/universal/utils/ReleasedDynamicTexture : net/min
 	public fun deleteGlTexture ()V
 	public final fun getDynamicGlId ()I
 	public fun getGlTextureId ()I
+	public final fun getGpuTexture ()Lgg/essential/universal/render/UGpuTexture;
+	public final fun getGpuTextureView ()Lgg/essential/universal/render/UGpuTextureView;
 	public final fun getHeight ()I
 	public final fun getUploaded ()Z
 	public final fun getWidth ()I
@@ -1412,6 +1752,8 @@ public final class gg/essential/universal/utils/ReleasedDynamicTexture : net/min
 	public fun getGlTextureView ()Lcom/mojang/blaze3d/textures/GpuTextureView;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.3-fabric,1.21.4-fabric
 	public fun getGlId ()I
+	public final fun getGpuTexture ()Lgg/essential/universal/render/UGpuTexture;
+	public final fun getGpuTextureView ()Lgg/essential/universal/render/UGpuTextureView;
 	public final fun getHeight ()I
 	public final fun getUploaded ()Z
 	public final fun getWidth ()I
@@ -1439,12 +1781,12 @@ public final class gg/essential/universal/shader/UShader$DefaultImpls {
 	public static fun getSamplerUniform (Lgg/essential/universal/shader/UShader;Ljava/lang/String;)Lgg/essential/universal/shader/SamplerUniform;
 }
 
-@1.12.2-forge,1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,1.8.9-forge,26.1-fabric
+@1.12.2-forge,1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,1.8.9-forge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 public final class gg/essential/universal/utils/ReleasedDynamicTexture : net/minecraft/client/renderer/texture/AbstractTexture {
 	public fun <init> (II)V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun <init> (Lcom/mojang/blaze3d/platform/NativeImage;)V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public fun close ()V
 	@1.12.2-forge,1.8.9-forge
 	public fun <init> (Ljava/awt/image/BufferedImage;)V
@@ -1453,10 +1795,16 @@ public final class gg/essential/universal/utils/ReleasedDynamicTexture : net/min
 	public final fun getDynamicGlId ()I
 	@1.12.2-forge,1.8.9-forge
 	public fun getGlTextureId ()I
+	public final fun getGpuTexture ()Lgg/essential/universal/render/UGpuTexture;
+	public final fun getGpuTextureView ()Lgg/essential/universal/render/UGpuTextureView;
 	public final fun getHeight ()I
-	@1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public fun getTexture ()Lcom/mojang/renderpearl/api/textures/GpuTexture;
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public fun getTextureView ()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+	@1.21.11-forge,1.21.11-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public fun getTexture ()Lcom/mojang/blaze3d/textures/GpuTexture;
-	@1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public fun getTextureView ()Lcom/mojang/blaze3d/textures/GpuTextureView;
 	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge
 	public fun getId ()I
@@ -1488,9 +1836,9 @@ public final class gg/essential/universal/utils/TextUtilsKt {
 	public static final fun toFormattedString (Lnet/minecraft/util/IChatComponent;)Ljava/lang/String;
 	@1.8.9-forge
 	public static final fun toUnformattedString (Lnet/minecraft/util/IChatComponent;)Ljava/lang/String;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun toFormattedString (Lnet/minecraft/network/chat/Component;)Ljava/lang/String;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun toUnformattedString (Lnet/minecraft/network/chat/Component;)Ljava/lang/String;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static final fun toFormattedString (Lnet/minecraft/text/Text;)Ljava/lang/String;
@@ -1505,7 +1853,9 @@ public final class gg/essential/universal/utils/TextUtilsKt {
 public abstract interface class gg/essential/universal/vertex/UBufferBuilder : gg/essential/universal/vertex/UVertexConsumer {
 	public static final field Companion Lgg/essential/universal/vertex/UBufferBuilder$Companion;
 	public abstract fun build ()Lgg/essential/universal/vertex/UBuiltBuffer;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public static fun create (Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/renderpearl/api/vertex/VertexFormat;)Lgg/essential/universal/vertex/UBufferBuilder;
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public static fun create (Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;)Lgg/essential/universal/vertex/UBufferBuilder;
 	public static fun create (Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;)Lgg/essential/universal/vertex/UBufferBuilder;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.3-fabric,1.21.4-fabric
@@ -1515,7 +1865,9 @@ public abstract interface class gg/essential/universal/vertex/UBufferBuilder : g
 }
 
 public final class gg/essential/universal/vertex/UBufferBuilder$Companion {
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric
+	@26.3-fabric,26.3-forge,26.3-neoforge
+	public final fun create (Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/renderpearl/api/vertex/VertexFormat;)Lgg/essential/universal/vertex/UBufferBuilder;
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-fabric,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-fabric,1.21.5-forge,1.21.5-neoforge,1.21.6-fabric,1.21.7-fabric,1.21.7-forge,1.21.7-neoforge,1.21.9-fabric,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge
 	public final fun create (Lgg/essential/universal/UGraphics$DrawMode;Lcom/mojang/blaze3d/vertex/VertexFormat;)Lgg/essential/universal/vertex/UBufferBuilder;
 	public final fun create (Lgg/essential/universal/UGraphics$DrawMode;Lgg/essential/universal/UGraphics$CommonVertexFormats;)Lgg/essential/universal/vertex/UBufferBuilder;
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.3-fabric,1.21.4-fabric
@@ -1527,7 +1879,7 @@ public final class gg/essential/universal/vertex/UBufferBuilder$Companion {
 public abstract interface class gg/essential/universal/vertex/UBuiltBuffer : java/lang/AutoCloseable {
 	public static final field Companion Lgg/essential/universal/vertex/UBuiltBuffer$Companion;
 	public fun draw (Lgg/essential/universal/render/URenderPipeline;Lkotlin/jvm/functions/Function1;)V
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge
 	public fun draw (Lnet/minecraft/client/renderer/rendertype/RenderType;)V
 	@1.16.2-forge,1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public fun draw (Lnet/minecraft/client/renderer/RenderType;)V
@@ -1535,16 +1887,17 @@ public abstract interface class gg/essential/universal/vertex/UBuiltBuffer : jav
 	public fun draw (Lnet/minecraft/client/render/RenderLayer;)V
 	public static synthetic fun draw$default (Lgg/essential/universal/vertex/UBuiltBuffer;Lgg/essential/universal/render/URenderPipeline;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public fun drawAndClose (Lgg/essential/universal/render/URenderPipeline;Lkotlin/jvm/functions/Function1;)V
-	@26.1-fabric
+	@1.21.11-forge,1.21.11-neoforge,26.1-fabric,26.1-forge,26.1-neoforge
 	public fun drawAndClose (Lnet/minecraft/client/renderer/rendertype/RenderType;)V
 	@1.16.2-forge,1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge
 	public fun drawAndClose (Lnet/minecraft/client/renderer/RenderType;)V
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public fun drawAndClose (Lnet/minecraft/client/render/RenderLayer;)V
 	public static synthetic fun drawAndClose$default (Lgg/essential/universal/vertex/UBuiltBuffer;Lgg/essential/universal/render/URenderPipeline;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public abstract fun toByteBuffer ()Ljava/nio/ByteBuffer;
 	@1.8.9-forge
 	public static fun wrap (Lnet/minecraft/client/renderer/WorldRenderer;)Lgg/essential/universal/vertex/UBuiltBuffer;
-	@1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static fun wrap (Lcom/mojang/blaze3d/vertex/MeshData;)Lgg/essential/universal/vertex/UBuiltBuffer;
 	@1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static fun wrap (Lnet/minecraft/client/render/BuiltBuffer;)Lgg/essential/universal/vertex/UBuiltBuffer;
@@ -1563,7 +1916,7 @@ public abstract interface class gg/essential/universal/vertex/UBuiltBuffer : jav
 public final class gg/essential/universal/vertex/UBuiltBuffer$Companion {
 	@1.8.9-forge
 	public final fun wrap (Lnet/minecraft/client/renderer/WorldRenderer;)Lgg/essential/universal/vertex/UBuiltBuffer;
-	@1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun wrap (Lcom/mojang/blaze3d/vertex/MeshData;)Lgg/essential/universal/vertex/UBuiltBuffer;
 	@1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public final fun wrap (Lnet/minecraft/client/render/BuiltBuffer;)Lgg/essential/universal/vertex/UBuiltBuffer;
@@ -1589,7 +1942,7 @@ public abstract interface class gg/essential/universal/vertex/UVertexConsumer {
 	public abstract fun norm (Lgg/essential/universal/UMatrixStack;FFF)Lgg/essential/universal/vertex/UVertexConsumer;
 	@1.8.9-forge
 	public static fun of (Lnet/minecraft/client/renderer/WorldRenderer;)Lgg/essential/universal/vertex/UVertexConsumer;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static fun of (Lcom/mojang/blaze3d/vertex/VertexConsumer;)Lgg/essential/universal/vertex/UVertexConsumer;
 	@1.16.2-forge
 	public static fun of (Lcom/mojang/blaze3d/vertex/IVertexBuilder;)Lgg/essential/universal/vertex/UVertexConsumer;
@@ -1605,7 +1958,7 @@ public abstract interface class gg/essential/universal/vertex/UVertexConsumer {
 public final class gg/essential/universal/vertex/UVertexConsumer$Companion {
 	@1.8.9-forge
 	public final fun of (Lnet/minecraft/client/renderer/WorldRenderer;)Lgg/essential/universal/vertex/UVertexConsumer;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public final fun of (Lcom/mojang/blaze3d/vertex/VertexConsumer;)Lgg/essential/universal/vertex/UVertexConsumer;
 	@1.16.2-forge
 	public final fun of (Lcom/mojang/blaze3d/vertex/IVertexBuilder;)Lgg/essential/universal/vertex/UVertexConsumer;
@@ -1623,7 +1976,7 @@ public final class gg/essential/universal/vertex/UVertexConsumer$DefaultImpls {
 
 public final class gg/essential/universal/wrappers/UPlayer {
 	public static final field INSTANCE Lgg/essential/universal/wrappers/UPlayer;
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun getPlayer ()Lnet/minecraft/client/player/LocalPlayer;
 	@1.16.2-forge
 	public static final fun getPlayer ()Lnet/minecraft/client/entity/player/ClientPlayerEntity;
@@ -1643,7 +1996,7 @@ public final class gg/essential/universal/wrappers/UPlayer {
 	public static final fun sendClientSideMessage (Lgg/essential/universal/wrappers/message/UTextComponent;)V
 	@1.8.9-forge
 	public static final fun sendClientSideMessage (Lnet/minecraft/util/IChatComponent;)V
-	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric
+	@1.17.1-forge,1.18.1-forge,1.19.2-forge,1.19.3-forge,1.19.4-forge,1.20.1-forge,1.20.2-forge,1.20.4-forge,1.20.4-neoforge,1.20.6-forge,1.20.6-neoforge,1.21-forge,1.21-neoforge,1.21.11-forge,1.21.11-neoforge,1.21.3-forge,1.21.3-neoforge,1.21.4-forge,1.21.4-neoforge,1.21.5-forge,1.21.5-neoforge,1.21.7-forge,1.21.7-neoforge,26.1-fabric,26.1-forge,26.1-neoforge,26.2-fabric,26.2-forge,26.2-neoforge,26.3-fabric,26.3-forge,26.3-neoforge
 	public static final fun sendClientSideMessage (Lnet/minecraft/network/chat/Component;)V
 	@1.16.2-fabric,1.17.1-fabric,1.18.1-fabric,1.19-fabric,1.19.1-fabric,1.19.2-fabric,1.19.3-fabric,1.19.4-fabric,1.20-fabric,1.20.1-fabric,1.20.2-fabric,1.20.4-fabric,1.20.6-fabric,1.21-fabric,1.21.11-fabric,1.21.3-fabric,1.21.4-fabric,1.21.5-fabric,1.21.6-fabric,1.21.7-fabric,1.21.9-fabric
 	public static final fun sendClientSideMessage (Lnet/minecraft/text/Text;)V

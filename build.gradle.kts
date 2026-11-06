@@ -1,4 +1,5 @@
 import gg.essential.gradle.util.*
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
@@ -11,7 +12,7 @@ plugins {
 group = "gg.essential"
 
 java.withSourcesJar()
-tasks.compileKotlin.setJvmDefault("all")
+kotlin.compilerOptions.jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
 loom.noServerRunConfigs()
 
 dependencies {
@@ -28,4 +29,14 @@ kotlin {
 preprocess {
     vars.put("STANDALONE", 0)
     vars.put("!STANDALONE", 1)
+}
+
+tasks.jar {
+    if (platform.isModLauncher) {
+        manifest {
+            // `GAMELIBRARY` is required to access Minecraft classes from ModLauncher 9 and higher.
+            val modType = if (platform.mcVersion >= 11700) "GAMELIBRARY" else "LIBRARY"
+            attributes(mapOf("FMLModType" to modType))
+        }
+    }
 }

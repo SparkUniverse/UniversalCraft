@@ -12,10 +12,24 @@ import org.lwjgl.opengl.GL11
 //$$ import gg.essential.universal.standalone.render.DefaultShader
 //$$ import gg.essential.universal.standalone.render.VertexFormat
 //$$ import gg.essential.universal.vertex.UBuiltBufferInternal
+//$$ import org.lwjgl.opengl.GL20C
 //$$ typealias ResourceLocation = String
 //#else
 import net.minecraft.client.renderer.vertex.VertexFormat
 import net.minecraft.util.ResourceLocation
+
+//#if MC >= 26.3
+//$$ import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline
+//$$ import com.mojang.renderpearl.api.pipeline.ShaderSource
+//$$ import net.minecraft.util.Util.backgroundExecutor
+//#endif
+
+//#if MC >= 26.2
+//$$ import com.mojang.blaze3d.GpuFormat
+//$$ import com.mojang.blaze3d.pipeline.BindGroupLayout
+//$$ import com.mojang.blaze3d.vertex.DefaultVertexFormat
+//$$ import net.minecraft.client.renderer.BindGroupLayouts
+//#endif
 
 //#if MC>=12105
 //$$ import com.mojang.blaze3d.vertex.VertexFormatElement
@@ -83,28 +97,53 @@ import net.minecraft.client.renderer.vertex.VertexFormatElement
 
 class URenderPipeline private constructor(
     private val id: ResourceLocation,
+    val drawMode: DrawMode,
+    val commonVertexFormat: CommonVertexFormats?,
     internal val format: VertexFormat,
-    //#if STANDALONE
-    //$$ private val drawMode: DrawMode,
-    //#endif
     //#if MC>=12105 && !STANDALONE
     //$$ private var shaderSourceGetter: ShaderSourceGetter?,
     //$$ internal val mcRenderPipeline: RenderPipeline,
+    //#if MC < 26.1
+    //$$ private val actualDepthTest: DepthTest?, // may be null for `wrap`ped pipeline
+    //#endif
     //#else
     private val shader: ShaderSupplier?,
     internal val glState: ManagedGlState,
     //#endif
 ) {
-    //#if MC>=12105 && !STANDALONE
-    //$$ internal fun draw(renderPass: RenderPass, builtBuffer: BuiltBuffer) {
+    //#if MC >= 26.3 && !STANDALONE
+    //$$ private var compiledRenderPipeline: CompiledRenderPipeline? = null
+    //$$ internal fun compiled(): CompiledRenderPipeline? {
+    //$$     val shaderSourceGetter = shaderSourceGetter
+    //$$     return if (shaderSourceGetter != null) {
+    //$$         compiledRenderPipeline
+    //$$             ?: RenderSystem.getDevice().compilePipeline(mcRenderPipeline, shaderSourceGetter, backgroundExecutor())
+    //$$                 .join()
+    //$$                 .finishCompile()
+    //$$                 ?.also { compiledRenderPipeline = it }
+    //$$     } else {
+    //$$         RenderSystem.getCompiledPipelineNullable(mcRenderPipeline)
+    //$$     }
+    //$$ }
+    //#elseif MC >= 1.21.5 && !STANDALONE
+    //$$ internal fun compiled(): RenderPipeline? {
+    //$$     val shaderSourceGetter = shaderSourceGetter
     //$$     if (shaderSourceGetter != null) {
     //$$         // Supply our shader sources to the render backend, need to do this each draw (it'll no-op if it's already
     //$$         // cached) because resource reloads will clear it again.
     //$$         RenderSystem.getDevice().precompilePipeline(mcRenderPipeline, shaderSourceGetter)
     //$$     }
-    //$$     renderPass.setPipeline(mcRenderPipeline)
+    //$$     return mcRenderPipeline
+    //$$ }
+    //#endif
+
+    //#if MC>=12105 && !STANDALONE
+    //$$ internal fun draw(renderPass: RenderPass, builtBuffer: BuiltBuffer) {
+    //$$     renderPass.setPipeline(compiled() ?: return)
     //$$
-        //#if MC>=12106
+        //#if MC >= 26.2
+        //$$ renderPass.drawIndexed(builtBuffer.drawState().indexCount, 1, 0, 0, 0)
+        //#elseif MC>=12106
         //$$ renderPass.drawIndexed(0, 0, builtBuffer.drawParameters.indexCount, 1)
         //#else
         //$$ renderPass.drawIndexed(0, builtBuffer.drawParameters.indexCount())
@@ -113,7 +152,7 @@ class URenderPipeline private constructor(
     //#else
     internal fun draw(builtBuffer: UBuiltBufferInternal) {
         //#if STANDALONE
-        //$$ UGraphics.RENDERER.draw(builtBuffer.mc, drawMode, if (shader == null) DefaultShader.get(format.parts) else null)
+        //$$ UGraphics.RENDERER.draw(builtBuffer.mc, drawMode)
         //#else
         val mcBuiltBuffer = builtBuffer.mc
         //#if MC>=11900
@@ -176,18 +215,10 @@ class URenderPipeline private constructor(
 
     internal fun uniform(name: String, vararg values: Float) {
         when (shader) {
-            is ShaderSupplier.LegacySource -> {
-                val shader = shader.shader
-                when (values.size) {
-                    1 -> shader.getFloatUniformOrNull(name)?.setValue(values[0])
-                    2 -> shader.getFloat2UniformOrNull(name)?.setValue(values[0], values[1])
-                    3 -> shader.getFloat3UniformOrNull(name)?.setValue(values[0], values[1], values[2])
-                    4 -> shader.getFloat4UniformOrNull(name)?.setValue(values[0], values[1], values[2], values[3])
-                    9, 16 -> shader.getFloatMatrixUniformOrNull(name)?.setValue(values)
-                    else -> throw UnsupportedOperationException()
-                }
-            }
-            //#if MC>=11700 && !STANDALONE
+            is ShaderSupplier.LegacySource -> uniform(shader.shader, name, values)
+            //#if STANDALONE
+            //$$ is ShaderSupplier.Default -> uniform(shader.shader.shader, name, values)
+            //#elseif MC>=11700
             //$$ is ShaderSupplier.Mc -> {
             //$$     val shader = shader.shader.get()
             //$$     shader.getUniform(name)?.set(values)
@@ -200,14 +231,10 @@ class URenderPipeline private constructor(
 
     internal fun uniform(name: String, vararg values: Int) {
         when (shader) {
-            is ShaderSupplier.LegacySource -> {
-                val shader = shader.shader
-                when (values.size) {
-                    1 -> shader.getIntUniformOrNull(name)?.setValue(values[0])
-                    else -> throw UnsupportedOperationException()
-                }
-            }
-            //#if MC>=11700 && !STANDALONE
+            is ShaderSupplier.LegacySource -> uniform(shader.shader, name, values)
+            //#if STANDALONE
+            //$$ is ShaderSupplier.Default -> uniform(shader.shader.shader, name, values)
+            //#elseif MC>=11700
             //$$ is ShaderSupplier.Mc -> {
             //$$     val shader = shader.shader.get()
             //$$     shader.getUniform(name)?.set(values[0])
@@ -215,6 +242,24 @@ class URenderPipeline private constructor(
             //$$ }
             //#endif
             null -> throw IllegalStateException()
+        }
+    }
+
+    private fun uniform(shader: UShader, name: String, values: FloatArray) {
+        when (values.size) {
+            1 -> shader.getFloatUniformOrNull(name)?.setValue(values[0])
+            2 -> shader.getFloat2UniformOrNull(name)?.setValue(values[0], values[1])
+            3 -> shader.getFloat3UniformOrNull(name)?.setValue(values[0], values[1], values[2])
+            4 -> shader.getFloat4UniformOrNull(name)?.setValue(values[0], values[1], values[2], values[3])
+            9, 16 -> shader.getFloatMatrixUniformOrNull(name)?.setValue(values)
+            else -> throw UnsupportedOperationException()
+        }
+    }
+
+    private fun uniform(shader: UShader, name: String, values: IntArray) {
+        when (values.size) {
+            1 -> shader.getIntUniformOrNull(name)?.setValue(values[0])
+            else -> throw UnsupportedOperationException()
         }
     }
 
@@ -230,7 +275,13 @@ class URenderPipeline private constructor(
             //$$     return
             //$$ }
             //#endif
-            null -> throw IllegalStateException()
+            //#if STANDALONE
+            //$$ is ShaderSupplier.Default,
+            //#endif
+            null -> {
+                val index = name.removePrefix("Sampler").toIntOrNull() ?: return
+                UGraphics.Globals.bindTexture(index, glId)
+            }
         }
     }
 
@@ -245,10 +296,28 @@ class URenderPipeline private constructor(
             //$$     return
             //$$ }
             //#endif
+            //#if STANDALONE
+            //$$ is ShaderSupplier.Default,
+            //#endif
             null -> UGraphics.Globals.bindTexture(index, glId)
         }
     }
     //#endif
+
+    internal val wantsDepthTexture: Boolean
+        // Prior to 26.1, MC's `wantsDepthTexture` also checks `depthMask`, but that defaults to `true` so it's
+        // useless for inferring whether a pipeline wants a depth texture (only those that expect a depth texture but
+        // don't want to overwrite it would ever set it), so we'll ignore that flag in our check.
+        //#if MC >= 26.1 && !STANDALONE
+        //$$ get() = mcRenderPipeline.wantsDepthTexture()
+        //#elseif MC >= 1.21.5 && !STANDALONE
+        //$$ get() = mcRenderPipeline.depthTestFunction != DepthTestFunction.NO_DEPTH_TEST
+        //$$         || (actualDepthTest != null && actualDepthTest != DepthTest.Disabled)
+        //$$         || mcRenderPipeline.depthBiasConstant != 0f
+        //$$         || mcRenderPipeline.depthBiasScaleFactor != 0f
+        //#else
+        get() = glState.depthTest || glState.polygonOffset
+        //#endif
 
     override fun toString(): String {
         return id.toString()
@@ -261,6 +330,25 @@ class URenderPipeline private constructor(
         LessOrEqual,
         Less,
         Greater,
+        GreaterOrEqual,
+        NotEqual,
+        Never,
+        ;
+
+        //#if MC < 26.1 || STANDALONE
+        internal val glConst: Int
+            get() = when (this) {
+                Disabled -> GL11.GL_LESS
+                Always -> GL11.GL_ALWAYS
+                Equal -> GL11.GL_EQUAL
+                LessOrEqual -> GL11.GL_LEQUAL
+                Less -> GL11.GL_LESS
+                Greater -> GL11.GL_GREATER
+                GreaterOrEqual -> GL11.GL_GEQUAL
+                NotEqual -> GL11.GL_NOTEQUAL
+                Never -> GL11.GL_NEVER
+            }
+        //#endif
     }
 
     enum class ColorLogic {
@@ -304,9 +392,31 @@ class URenderPipeline private constructor(
             //#endif
         }
 
+        //#if STANDALONE
+        //$$ class Default(val shader: DefaultShader) : ShaderSupplier {
+        //$$     override fun bind(blendState: BlendState) {
+        //$$         shader.uSampler?.setValue(GL20C.glGetInteger(GL20C.GL_TEXTURE_BINDING_2D))
+        //$$         (shader.shader as GlShader).bind(skipBlendState = true)
+        //$$     }
+        //$$
+        //$$     override fun unbind() {
+        //$$         (shader.shader as GlShader).unbind(skipBlendState = true)
+        //$$     }
+        //$$ }
+        //#endif
+
         //#if MC>=11700 && !STANDALONE
         //#if MC>=12105
-        //$$ class Mc(val vert: Identifier, val frag: Identifier, val samplers: List<String>, val uniforms: Map<String, UniformType>) : ShaderSupplier
+        //$$ class Mc(
+        //$$     val vert: Identifier,
+        //$$     val frag: Identifier,
+            //#if MC >= 26.2
+            //$$ val bindGroupLayouts: List<BindGroupLayout>,
+            //#else
+            //$$ val samplers: List<String>,
+            //$$ val uniforms: Map<String, UniformType>,
+            //#endif
+        //$$ ) : ShaderSupplier
         //#else
         //$$ class Mc(val shader: Supplier<Shader>) : ShaderSupplier {
         //$$     override fun bind(blendState: BlendState) {
@@ -373,6 +483,7 @@ class URenderPipeline private constructor(
     private class BuilderImpl(
         private val id: ResourceLocation,
         private val drawMode: DrawMode,
+        private val commonVertexFormat: CommonVertexFormats?,
         private val format: VertexFormat,
         //#if MC>=12105 && !STANDALONE
         //$$ private val shader: ShaderSupplier,
@@ -385,10 +496,19 @@ class URenderPipeline private constructor(
             //$$ var shaderSourceGetter: ShaderSourceGetter? = null
             //$$ var mcRenderPipeline = RenderPipeline.builder().apply {
             //$$     withLocation(id)
-            //$$     withVertexFormat(format, drawMode.mcMode)
+                //#if MC >= 26.2
+                //$$ withPrimitiveTopology(drawMode.mcMode)
+                //$$ withVertexBinding(0, format)
+                //#else
+                //$$ withVertexFormat(format, drawMode.mcMode)
+                //#endif
             //$$     when (shader) {
             //$$         is ShaderSupplier.LegacySource -> {
-            //$$             val transformer = ShaderTransformer(format, 150)
+                        //#if MC >= 26.3
+                        //$$ val transformer = ShaderTransformer(format, 330)
+                        //#else
+                        //$$ val transformer = ShaderTransformer(format, 150)
+                        //#endif
             //$$
             //$$             val transformedVertSource = transformer.transform(shader.vertSource)
             //$$             val transformedFragSource = transformer.transform(shader.fragSource)
@@ -396,6 +516,17 @@ class URenderPipeline private constructor(
             //$$             val vertId = Identifier.of("universalcraft", "shader/generated/" + DigestUtils.sha1Hex(transformedVertSource).lowercase())
             //$$             val fragId = Identifier.of("universalcraft", "shader/generated/" + DigestUtils.sha1Hex(transformedFragSource).lowercase())
             //$$
+            //#if MC >= 26.3
+            //$$             shaderSourceGetter = object : ShaderSource {
+            //$$                 override fun getShader(id: Identifier, type: ShaderType): String? = when (id) {
+            //$$                     vertId -> transformedVertSource
+            //$$                     fragId -> transformedFragSource
+            //$$                     else -> null
+            //$$                 }
+            //$$                 override fun getInclude(id: Identifier): ShaderSource.CachedIncludeSource? = null
+            //$$                 override fun close() {}
+            //$$             }
+            //#else
             //$$             shaderSourceGetter = ShaderSourceGetter { id: Identifier, type: ShaderType ->
             //$$                 when (id) {
             //$$                     vertId -> transformedVertSource
@@ -403,15 +534,36 @@ class URenderPipeline private constructor(
             //$$                     else -> MinecraftClient.getInstance().shaderLoader.getSource(id, type)
             //$$                 }
             //$$             }
+            //#endif
             //$$
             //$$             withVertexShader(vertId)
             //$$             withFragmentShader(fragId)
             //$$
-            //$$             transformer.samplers.forEach { withSampler(it) }
-            //$$             transformer.uniforms.forEach { withUniform(it.key, it.value.mc) }
+                        //#if MC >= 26.2
+                        //$$ withBindGroupLayout(BindGroupLayout.builder().apply {
+                            //#if MC >= 26.3
+                            //$$ transformer.samplers.forEach { withUniform(it, UniformType.COMBINED_IMAGE_SAMPLER) }
+                            //#else
+                            //$$ transformer.samplers.forEach { withSampler(it) }
+                            //#endif
+                        //$$     transformer.uniforms.forEach { withUniform(it.key, it.value.mc) }
+                        //$$ }.build())
+                        //#else
+                        //$$ transformer.samplers.forEach { withSampler(it) }
+                        //$$ transformer.uniforms.forEach { withUniform(it.key, it.value.mc) }
+                        //#endif
             //$$
             //$$             // ShaderProgram calls glBindAttribLocation using the names in the VertexFormat so we need to
             //$$             // construct a custom one based on the original but with our prefixed names
+            //#if MC >= 26.2
+            //$$             val builder = VertexFormat.builder(0)
+            //$$             format.elements.forEachIndexed { index, element ->
+            //$$                 val name = transformer.attributes.getOrNull(index) ?: element.name
+            //$$                 val nextOffset = format.elements.getOrNull(index + 1)?.offset ?: format.vertexSize
+            //$$                 builder.addAttribute(name, nextOffset - element.offset, element.format)
+            //$$             }
+            //$$             withVertexBinding(0, builder.build())
+            //#else
             //$$             val builder = VertexFormat.builder()
             //$$             var expectedOffset = 0
             //$$             format.elements.mapIndexed { index, element ->
@@ -426,13 +578,18 @@ class URenderPipeline private constructor(
             //$$                 builder.add(name, element)
             //$$             }
             //$$             withVertexFormat(builder.build(), drawMode.mcMode)
+            //#endif
             //$$         }
             //$$         is ShaderSupplier.Mc -> {
             //$$             withVertexShader(shader.vert)
             //$$             withFragmentShader(shader.frag)
             //$$
-            //$$             shader.samplers.forEach { withSampler(it) }
-            //$$             shader.uniforms.forEach { withUniform(it.key, it.value) }
+                        //#if MC >= 26.2
+                        //$$ shader.bindGroupLayouts.forEach { withBindGroupLayout(it) }
+                        //#else
+                        //$$ shader.samplers.forEach { withSampler(it) }
+                        //$$ shader.uniforms.forEach { withUniform(it.key, it.value) }
+                        //#endif
             //$$         }
             //$$     }
             //#if MC >= 26.1
@@ -444,11 +601,17 @@ class URenderPipeline private constructor(
             //$$             DepthTest.LessOrEqual -> CompareOp.LESS_THAN_OR_EQUAL
             //$$             DepthTest.Less -> CompareOp.LESS_THAN
             //$$             DepthTest.Greater -> CompareOp.GREATER_THAN
+            //$$             DepthTest.GreaterOrEqual -> CompareOp.GREATER_THAN_OR_EQUAL
+            //$$             DepthTest.NotEqual -> CompareOp.NOT_EQUAL
+            //$$             DepthTest.Never -> CompareOp.NEVER_PASS
             //$$         }, depthMask, polygonOffset.first, polygonOffset.second))
             //$$     }
             //#else
             //$$     withDepthTestFunction(when (depthTest) {
             //$$         DepthTest.Disabled -> DepthTestFunction.NO_DEPTH_TEST
+            //$$         DepthTest.Never,
+            //$$         DepthTest.NotEqual,
+            //$$         DepthTest.GreaterOrEqual,
             //$$         DepthTest.Always -> DepthTestFunction.NO_DEPTH_TEST // implemented via raw GlStateManager below
             //$$         DepthTest.Equal -> DepthTestFunction.EQUAL_DEPTH_TEST
             //$$         DepthTest.LessOrEqual -> DepthTestFunction.LEQUAL_DEPTH_TEST
@@ -469,6 +632,9 @@ class URenderPipeline private constructor(
             //$$             blendState.srcAlpha.mcSourceFactor,
             //$$             blendState.dstAlpha.mcDestFactor,
             //$$         ) else null),
+                    //#if MC >= 26.2
+                    //$$ GpuFormat.RGBA8_UNORM,
+                    //#endif
             //$$         colorMask.let { (colorMask, alphaMask) ->
             //$$             var flags = 0
             //$$             if (colorMask) flags += ColorTargetState.WRITE_COLOR
@@ -500,7 +666,7 @@ class URenderPipeline private constructor(
             //$$ }.build()
             //$$
             //#if MC < 26.1
-            //$$ if (depthTest == DepthTest.Always) {
+            //$$ if (depthTest == DepthTest.Always || depthTest == DepthTest.Never || depthTest == DepthTest.NotEqual || depthTest == DepthTest.GreaterOrEqual) {
             //$$     abstract class CustomRenderPipeline(inner: RenderPipeline) : RenderPipeline(
             //$$         inner.location, inner.vertexShader, inner.fragmentShader, inner.shaderDefines, inner.samplers, inner.uniforms, inner.blendFunction, inner.depthTestFunction, inner.polygonMode, inner.isCull, inner.isWriteColor, inner.isWriteAlpha, inner.isWriteDepth, inner.colorLogic, inner.vertexFormat, inner.vertexFormatMode, inner.depthBiasScaleFactor, inner.depthBiasConstant,
                     //#if MC>=12106
@@ -512,7 +678,7 @@ class URenderPipeline private constructor(
             //$$         override fun isCull(): Boolean {
             //$$             if (stackWalker.callerClass == GlResourceManager::class.java) {
             //$$                 GlStateManager._enableDepthTest()
-            //$$                 GlStateManager._depthFunc(GL11.GL_ALWAYS)
+            //$$                 GlStateManager._depthFunc(depthTest.glConst)
             //$$             }
             //$$             return super.isCull()
             //$$         }
@@ -522,28 +688,25 @@ class URenderPipeline private constructor(
             //$$
             //$$ return URenderPipeline(
             //$$     id,
+            //$$     drawMode,
+            //$$     commonVertexFormat,
             //$$     format,
             //$$     shaderSourceGetter,
             //$$     mcRenderPipeline,
+                //#if MC < 26.1
+                //$$ depthTest,
+                //#endif
             //$$ )
             //#else
             return URenderPipeline(
                 id,
+                drawMode,
+                commonVertexFormat,
                 format,
-                //#if STANDALONE
-                //$$ drawMode,
-                //#endif
                 shader,
                 ManagedGlState(
                     depthTest = depthTest != DepthTest.Disabled,
-                    depthFunc = when (depthTest) {
-                        DepthTest.Disabled -> GL11.GL_LESS
-                        DepthTest.Always -> GL11.GL_ALWAYS
-                        DepthTest.Equal -> GL11.GL_EQUAL
-                        DepthTest.LessOrEqual -> GL11.GL_LEQUAL
-                        DepthTest.Less -> GL11.GL_LESS
-                        DepthTest.Greater -> GL11.GL_GREATER
-                    },
+                    depthFunc = depthTest.glConst,
                     culling = culling,
                     colorLogicOp = @Suppress("DEPRECATION") colorLogic != ColorLogic.None,
                     colorLogicOpMode = @Suppress("DEPRECATION") when (colorLogic) {
@@ -610,20 +773,34 @@ class URenderPipeline private constructor(
         //#if MC>=12105
         //$$ @JvmStatic
         //$$ fun wrap(mc: RenderPipeline): URenderPipeline =
-        //$$     URenderPipeline(mc.location, mc.vertexFormat, null, mc)
+            //#if MC >= 26.2
+            //$$ URenderPipeline(mc.location, DrawMode.fromMc(mc.primitiveTopology), null, mc.vertexFormatBindings[0]!!, null, mc)
+            //#else
+            //$$ URenderPipeline(mc.location, DrawMode.fromMc(mc.vertexFormatMode), null, mc.vertexFormat, null, mc,
+                //#if MC < 26.1
+                //$$ null,
+                //#endif
+            //$$ )
+            //#endif
+        //#endif
+        //#if MC >= 26.2
+        //$$ fun builder(id: Identifier, drawMode: DrawMode, format: VertexFormat, vert: Identifier, frag: Identifier, bindGroupLayouts: List<BindGroupLayout>): Builder {
+        //$$     return BuilderImpl(id, drawMode, null, format, ShaderSupplier.Mc(vert, frag, bindGroupLayouts))
+        //$$ }
+        //#elseif MC >= 1.21.5
         //$$ fun builder(id: Identifier, drawMode: DrawMode, format: VertexFormat, vert: Identifier, frag: Identifier, samplers: List<String>, uniforms: Map<String, UniformType>): Builder {
-        //$$     return BuilderImpl(id, drawMode, format, ShaderSupplier.Mc(vert, frag, samplers, uniforms))
+        //$$     return BuilderImpl(id, drawMode, null, format, ShaderSupplier.Mc(vert, frag, samplers, uniforms))
         //$$ }
         //#else
         //#if MC>=11700
         //$$ fun builder(id: Identifier, drawMode: DrawMode, format: VertexFormat, shader: Supplier<Shader>?): Builder {
-        //$$     return BuilderImpl(id, drawMode, format, shader?.let { ShaderSupplier.Mc(it) })
+        //$$     return BuilderImpl(id, drawMode, null, format, shader?.let { ShaderSupplier.Mc(it) })
         //$$ }
         //#endif
         //#if MC>=12102
         //$$ fun builder(id: Identifier, drawMode: DrawMode, format: VertexFormat, shader: ShaderProgramKey): Builder {
         //$$     val shaderSupplier = Supplier { MinecraftClient.getInstance().shaderLoader.getProgramToLoad(shader) }
-        //$$     return BuilderImpl(id, drawMode, format, ShaderSupplier.Mc(shaderSupplier))
+        //$$     return BuilderImpl(id, drawMode, null, format, ShaderSupplier.Mc(shaderSupplier))
         //$$ }
         //#endif
         //#endif
@@ -631,7 +808,7 @@ class URenderPipeline private constructor(
 
         fun builderWithDefaultShader(id: String, drawMode: DrawMode, format: CommonVertexFormats): Builder {
             //#if STANDALONE
-            //$$ return BuilderImpl(id, drawMode, format.mc, null)
+            //$$ return BuilderImpl(id, drawMode, format, format.mc, ShaderSupplier.Default(DefaultShader.get(format.mc.parts)))
             //#else
             //#if MC>=12100
             //$$ val mcId = Identifier.of(id)
@@ -646,6 +823,20 @@ class URenderPipeline private constructor(
             //$$     ?: throw IllegalArgumentException("No default shader for $format.")
             //#if MC>=12105
             //$$ val shaderId = Identifier.ofVanilla(shader)
+            //#if MC >= 26.2
+            //$$ val bindGroupLayouts = buildList(4) {
+                //#if MC >= 26.3
+                //$$ add(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                //$$ add(BindGroupLayouts.PROJECTION)
+                //#else
+                //$$ add(BindGroupLayouts.MATRICES_PROJECTION)
+                //#endif
+            //$$     if (format.mc.contains(DefaultVertexFormat.UV0_SEMANTIC_NAME)) add(BindGroupLayouts.SAMPLER0)
+            //$$     if (format.mc.contains(DefaultVertexFormat.UV1_SEMANTIC_NAME)) add(BindGroupLayouts.SAMPLER1)
+            //$$     if (format.mc.contains(DefaultVertexFormat.UV2_SEMANTIC_NAME)) add(BindGroupLayouts.SAMPLER2)
+            //$$ }
+            //$$ return BuilderImpl(mcId, drawMode, format, format.mc, ShaderSupplier.Mc(shaderId, shaderId, bindGroupLayouts))
+            //#else
             //$$ val samplers = List(format.mc.elements.count {
                 //#if MC >= 26.1
                 //$$ it == VertexFormatElement.UV0 || it == VertexFormatElement.UV1 || it == VertexFormatElement.UV2
@@ -656,27 +847,33 @@ class URenderPipeline private constructor(
             //$$ val uniforms = mapOf(
                 //#if MC>=12106
                 //$$ "DynamicTransforms" to UniformType.UNIFORM_BUFFER,
+                //$$ "Projection" to UniformType.UNIFORM_BUFFER,
                 //#else
                 //$$ "ModelViewMat" to UniformType.MATRIX4X4,
                 //$$ "ProjMat" to UniformType.MATRIX4X4,
                 //$$ "ColorModulator" to UniformType.VEC4,
                 //#endif
             //$$ )
-            //$$ return builder(mcId, drawMode, format.mc, shaderId, shaderId, samplers, uniforms)
-            //#else
-            //$$ return builder(mcId, drawMode, format.mc, shader)
+            //$$ return BuilderImpl(mcId, drawMode, format, format.mc, ShaderSupplier.Mc(shaderId, shaderId, samplers, uniforms))
             //#endif
             //#else
-            return BuilderImpl(mcId, drawMode, format.mc, null)
+            //$$ return BuilderImpl(mcId, drawMode, format, format.mc, ShaderSupplier.Mc(shader))
+            //#endif
+            //#else
+            return BuilderImpl(mcId, drawMode, format, format.mc, null)
             //#endif
             //#endif
         }
 
         fun builderWithLegacyShader(id: String, drawMode: DrawMode, format: CommonVertexFormats, vertSource: String, fragSource: String): Builder {
-            return builderWithLegacyShader(id, drawMode, format.mc, vertSource, fragSource)
+            return builderWithLegacyShader(id, drawMode, format, format.mc, vertSource, fragSource)
         }
 
         fun builderWithLegacyShader(id: String, drawMode: DrawMode, format: VertexFormat, vertSource: String, fragSource: String): Builder {
+            return builderWithLegacyShader(id, drawMode, null, format, vertSource, fragSource)
+        }
+
+        private fun builderWithLegacyShader(id: String, drawMode: DrawMode, commonVertexFormat: CommonVertexFormats?, format: VertexFormat, vertSource: String, fragSource: String): Builder {
             //#if STANDALONE
             //$$ val mcId = id
             //#elseif MC>=12100
@@ -684,7 +881,7 @@ class URenderPipeline private constructor(
             //#else
             val mcId = ResourceLocation(id)
             //#endif
-            return BuilderImpl(mcId, drawMode, format, ShaderSupplier.LegacySource(format, vertSource, fragSource))
+            return BuilderImpl(mcId, drawMode, commonVertexFormat, format, ShaderSupplier.LegacySource(format, vertSource, fragSource))
         }
     }
 }

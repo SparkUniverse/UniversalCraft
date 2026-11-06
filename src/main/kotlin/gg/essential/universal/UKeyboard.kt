@@ -630,7 +630,7 @@ object UKeyboard {
         //$$ this?.isCtrl to SDLKeycode.SDL_KMOD_CTRL,
         //$$ this?.isShift to SDLKeycode.SDL_KMOD_SHIFT,
         //$$ this?.isAlt to SDLKeycode.SDL_KMOD_ALT,
-        //$$ this?.isSuper to TODO post merge,
+        //$$ this?.isSuper to SDLKeycode.SDL_KMOD_GUI,
         //#else
         //$$ this?.isCtrl to GLFW.GLFW_MOD_CONTROL,
         //$$ this?.isShift to GLFW.GLFW_MOD_SHIFT,
@@ -644,7 +644,7 @@ object UKeyboard {
         //$$ isCtrl = (this and SDLKeycode.SDL_KMOD_CTRL) != 0,
         //$$ isShift = (this and SDLKeycode.SDL_KMOD_SHIFT) != 0,
         //$$ isAlt = (this and SDLKeycode.SDL_KMOD_ALT) != 0,
-        //$$ isSuper = (this and TODO post merge) != 0,
+        //$$ isSuper = (this and SDLKeycode.SDL_KMOD_GUI) != 0,
         //#else
         //$$ isCtrl = (this and GLFW.GLFW_MOD_CONTROL) != 0,
         //$$ isShift = (this and GLFW.GLFW_MOD_SHIFT) != 0,

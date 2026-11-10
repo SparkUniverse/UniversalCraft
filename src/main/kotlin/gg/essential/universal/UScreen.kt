@@ -178,7 +178,11 @@ abstract class UScreen(
     //#endif
     //$$ final override fun keyPressed(input: KeyInput): Boolean {
     //$$     inputHandler?.let {
-    //$$         return it.uKeyPressed(input.key, input.scancode, input.modifiers.toModifiers())
+            //#if MC >= 26.3
+            //$$ return it.uKeyPressed(input.keycode, input.key, input.modifiers.toModifiers())
+            //#else
+            //$$ return it.uKeyPressed(input.key, input.scancode, input.modifiers.toModifiers())
+            //#endif
     //$$     }
     //$$
         //#if MC >= 26.3
@@ -193,7 +197,11 @@ abstract class UScreen(
     //$$
     //$$ final override fun keyReleased(input: KeyInput): Boolean {
     //$$     inputHandler?.let {
-    //$$         return it.uKeyReleased(input.key, input.scancode, input.modifiers.toModifiers())
+            //#if MC >= 26.3
+            //$$ return it.uKeyReleased(input.keycode, input.key, input.modifiers.toModifiers())
+            //#else
+            //$$ return it.uKeyReleased(input.key, input.scancode, input.modifiers.toModifiers())
+            //#endif
     //$$     }
     //$$
         //#if MC >= 26.3

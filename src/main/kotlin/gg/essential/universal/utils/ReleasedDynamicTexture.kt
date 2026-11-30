@@ -213,7 +213,6 @@ class ReleasedDynamicTexture private constructor(
         get() = getGlTextureId()
         //#endif
 
-
     //#if STANDALONE
     //$$ fun getGlTextureId(): Int {
     //$$     uploadTexture()

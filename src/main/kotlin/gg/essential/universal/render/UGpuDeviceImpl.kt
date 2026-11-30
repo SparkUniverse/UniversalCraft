@@ -776,7 +776,9 @@ internal object UGpuDeviceImpl : UGpuDevice {
         //#if STANDALONE
         //$$ doCopyOpenGl()
         //#elseif MC >= 26.2
-        //$$ // B3D's copyTextureToTexture is broken on OpenGL, it passes the wrong arguments to the lower layer
+        //$$ // B3D's copyTextureToTexture is broken on OpenGL:
+        //$$ // - it passes the wrong arguments (width+height instead of x2/y2) to the lower layer; fixed in 26.4-pre-2
+        //$$ // - since 26.4-snapshot-7, the stencil/mipLevel arguments are mixed up in its bindFrameBufferTextures call
         //$$ if (source.impl.isOpenGl) {
         //$$     return doCopyOpenGl()
         //$$ }

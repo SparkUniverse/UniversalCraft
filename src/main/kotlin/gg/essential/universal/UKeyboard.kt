@@ -440,7 +440,7 @@ object UKeyboard {
         //#endif
     }
 
-    @Deprecated("Use isOSModifierKeyDown() instead if you want the platform-appropriate modifier key (Ctrl on Windows/Linux, Command on Mac). " +
+    @Deprecated("Use isOSPrimaryModifierKeyDown() instead if you want the platform-appropriate modifier key (Ctrl on Windows/Linux, Command on Mac). " +
             "Alternatively use isControlKeyDown() or isSuperKeyDown() if you specifically want to check for Ctrl or Command respectively.")
     @JvmStatic
     fun isCtrlKeyDown(): Boolean = if (UMinecraft.isRunningOnMac) {

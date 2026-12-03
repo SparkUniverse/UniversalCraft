@@ -449,7 +449,7 @@ object UKeyboard {
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isOSModifierKeyDown(): Boolean =
+    fun isOSPrimaryModifierKeyDown(): Boolean =
         if (UMinecraft.isRunningOnMac) isSuperKeyDown()
         else isControlKeyDown()
 
@@ -475,31 +475,31 @@ object UKeyboard {
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlA(key: Int): Boolean = key == KEY_A && isOSModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlA(key: Int): Boolean = key == KEY_A && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlC(key: Int): Boolean = key == KEY_C && isOSModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlC(key: Int): Boolean = key == KEY_C && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlV(key: Int): Boolean = key == KEY_V && isOSModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlV(key: Int): Boolean = key == KEY_V && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlX(key: Int): Boolean = key == KEY_X && isOSModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlX(key: Int): Boolean = key == KEY_X && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlY(key: Int): Boolean = key == KEY_Y && isOSModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlY(key: Int): Boolean = key == KEY_Y && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlZ(key: Int): Boolean = key == KEY_Z && isOSModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlZ(key: Int): Boolean = key == KEY_Z && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlShiftZ(key: Int): Boolean = key == KEY_Z && isOSModifierKeyDown() && isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlShiftZ(key: Int): Boolean = key == KEY_Z && isOSPrimaryModifierKeyDown() && isShiftKeyDown() && !isAltKeyDown()
 
     @JvmStatic
     fun isEnterKey(key: Int) = key == KEY_ENTER || key == KEY_NUMPADENTER

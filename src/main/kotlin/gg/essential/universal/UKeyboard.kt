@@ -441,7 +441,7 @@ object UKeyboard {
     }
 
     @Deprecated("Use isOSModifierKeyDown() instead if you want the platform-appropriate modifier key (Ctrl on Windows/Linux, Command on Mac). " +
-            "Alternatively use isControlKeyDown() or isCommandKeyDown() if you specifically want to check for Ctrl or Command respectively.")
+            "Alternatively use isControlKeyDown() or isSuperKeyDown() if you specifically want to check for Ctrl or Command respectively.")
     @JvmStatic
     fun isCtrlKeyDown(): Boolean = if (UMinecraft.isRunningOnMac) {
         isKeyDown(KEY_LMETA) || isKeyDown(KEY_RMETA)
@@ -450,12 +450,12 @@ object UKeyboard {
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
     fun isOSModifierKeyDown(): Boolean =
-        if (UMinecraft.isRunningOnMac) isCommandKeyDown()
+        if (UMinecraft.isRunningOnMac) isSuperKeyDown()
         else isControlKeyDown()
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isCommandKeyDown(): Boolean = isKeyDown(KEY_LMETA) || isKeyDown(KEY_RMETA)
+    fun isSuperKeyDown(): Boolean = isKeyDown(KEY_LMETA) || isKeyDown(KEY_RMETA)
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
@@ -471,10 +471,10 @@ object UKeyboard {
 
     @Deprecated("Inconsistent ctrl modifier behaviour depending on OS and MC versions", replaceWith = ReplaceWith("getKeyModifiers()"))
     @JvmStatic
-    fun getModifiers(): Modifiers = Modifiers(isCtrlKeyDown(), isShiftKeyDown(), isAltKeyDown(), isCommandKeyDown())
+    fun getModifiers(): Modifiers = Modifiers(isCtrlKeyDown(), isShiftKeyDown(), isAltKeyDown(), isSuperKeyDown())
 
     @JvmStatic
-    fun getKeyModifiers(): Modifiers = Modifiers(isControlKeyDown(), isShiftKeyDown(), isAltKeyDown(), isCommandKeyDown())
+    fun getKeyModifiers(): Modifiers = Modifiers(isControlKeyDown(), isShiftKeyDown(), isAltKeyDown(), isSuperKeyDown())
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
@@ -611,7 +611,7 @@ object UKeyboard {
     ) {
         @Deprecated("Old constructor")
         constructor(isCtrl: Boolean, isShift: Boolean, isAlt: Boolean) :
-                this(isCtrl, isShift, isAlt, isSuper = isCommandKeyDown())
+                this(isCtrl, isShift, isAlt, isSuper = isSuperKeyDown())
 
         /**
          * Checks that only the OS specific modifier key is active (Ctrl on Windows/Linux, Command (super) on Mac).

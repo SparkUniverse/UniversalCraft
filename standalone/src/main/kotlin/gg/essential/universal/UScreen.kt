@@ -103,7 +103,7 @@ abstract class UScreen(
         override fun uMouseClicked(x: Double, y: Double, button: Int, modifiers: UKeyboard.Modifiers): Boolean = false
         override fun uMouseReleased(x: Double, y: Double, button: Int, modifiers: UKeyboard.Modifiers): Boolean = false
         override fun uMouseDragged(x: Double, y: Double, button: Int, modifiers: UKeyboard.Modifiers): Boolean = false
-        override fun uMouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double): Boolean = false
+        override fun uMouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double, modifiers: UKeyboard.Modifiers): Boolean = false
         override fun uCharTyped(codepoint: Int): Boolean = false
         override fun uKeyPressed(key: Int, scanCode: Int, modifiers: UKeyboard.Modifiers): Boolean = false
         override fun uKeyReleased(key: Int, scanCode: Int, modifiers: UKeyboard.Modifiers): Boolean = false
@@ -121,8 +121,8 @@ abstract class UScreen(
         fun uMouseDragged(x: Double, y: Double, button: Int, modifiers: UKeyboard.Modifiers): Boolean =
             uSuperInputHandler().uMouseDragged(x, y, button, modifiers)
 
-        fun uMouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double): Boolean =
-            uSuperInputHandler().uMouseScrolled(x, y, scrollX, scrollY)
+        fun uMouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double, modifiers: UKeyboard.Modifiers): Boolean =
+            uSuperInputHandler().uMouseScrolled(x, y, scrollX, scrollY, modifiers)
 
         fun uCharTyped(codepoint: Int): Boolean =
             uSuperInputHandler().uCharTyped(codepoint)

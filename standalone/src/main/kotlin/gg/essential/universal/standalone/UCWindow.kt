@@ -73,7 +73,13 @@ class UCWindow(val glfwWindow: GlfwWindow, val uiScope: CoroutineScope) {
             uiScope.launch {
                 UScreen.currentScreen?.run {
                     inputHandlerInternal
-                        ?.uMouseScrolled(UMouse.Scaled.x, UMouse.Scaled.y, x, y)
+                        // GLFW does not provide modifiers for scroll events, so we query the current key state instead
+                        ?.uMouseScrolled(UMouse.Scaled.x, UMouse.Scaled.y, x, y, @Suppress("DEPRECATION") UKeyboard.Modifiers(
+                            UKeyboard.isControlKeyDown(),
+                            UKeyboard.isShiftKeyDown(),
+                            UKeyboard.isAltKeyDown(),
+                            UKeyboard.isSuperKeyDown(),
+                        ))
                         ?: onMouseScrolled(UMouse.Scaled.x, UMouse.Scaled.y, x, y)
                 }
             }

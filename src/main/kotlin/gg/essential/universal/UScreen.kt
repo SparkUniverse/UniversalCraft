@@ -326,7 +326,7 @@ abstract class UScreen(
     //$$         lastClick = UMinecraft.getTime()
     //$$
     //$$     inputHandler?.let {
-    //$$         return it.uMouseClicked(mouseX, mouseY, mouseButton, UKeyboard.getModifiers())
+    //$$         return it.uMouseClicked(mouseX, mouseY, mouseButton, getUModifiers())
     //$$     }
     //$$
     //$$     @Suppress("DEPRECATION") onMouseClicked(mouseX, mouseY, mouseButton)
@@ -335,7 +335,7 @@ abstract class UScreen(
     //$$
     //$$ final override fun mouseReleased(mouseX: Double, mouseY: Double, mouseButton: Int): Boolean {
     //$$     inputHandler?.let {
-    //$$         return it.uMouseReleased(mouseX, mouseY, mouseButton, UKeyboard.getModifiers())
+    //$$         return it.uMouseReleased(mouseX, mouseY, mouseButton, getUModifiers())
     //$$     }
     //$$
     //$$     @Suppress("DEPRECATION") onMouseReleased(mouseX, mouseY, mouseButton)
@@ -347,7 +347,7 @@ abstract class UScreen(
     //$$     lastDraggedDy = dy
     //$$
     //$$     inputHandler?.let {
-    //$$         return it.uMouseDragged(x, y, mouseButton, UKeyboard.getModifiers())
+    //$$         return it.uMouseDragged(x, y, mouseButton, getUModifiers())
     //$$     }
     //$$
     //$$     @Suppress("DEPRECATION") onMouseDragged(x, y, mouseButton, UMinecraft.getTime() - lastClick)

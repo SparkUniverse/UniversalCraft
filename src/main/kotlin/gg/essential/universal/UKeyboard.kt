@@ -624,7 +624,7 @@ object UKeyboard {
             if (UMinecraft.isRunningOnMac) isSuper && !isShift && !isAlt && !isCtrl
             else isCtrl && !isShift && !isAlt && !isSuper
 
-        // For api compatibility, we keep the old copy method that doesn't include isSuper. It will just copy the current value of isSuper.
+        @Deprecated("For api compatibility, we keep the old copy method that doesn't include isSuper. It will just copy the current value of isSuper.")
         fun copy(
             isCtrl: Boolean = this.isCtrl,
             isShift: Boolean = this.isShift,

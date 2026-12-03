@@ -365,7 +365,7 @@ abstract class UScreen(
     //$$     lastScrolledY = mouseY
     //$$
     //$$     inputHandler?.let {
-    //$$         return it.uMouseScrolled(mouseX, mouseY, lastScrolledDX, delta)
+    //$$         return it.uMouseScrolled(mouseX, mouseY, lastScrolledDX, delta, getUModifiers())
     //$$     }
     //$$
     //$$     @Suppress("DEPRECATION") onMouseScrolled(delta)
@@ -464,7 +464,7 @@ abstract class UScreen(
         if (scrollDelta != 0) {
             inputHandler?.uMouseScrolled(UMouse.Scaled.x, UMouse.Scaled.y, 0.0,
                     // Revert LWJGL 2 delta scaling, see onMouseScrolled(Double) for more info
-                    scrollDelta / 120.0)
+                    scrollDelta / 120.0, getUModifiers())
                 ?: @Suppress("DEPRECATION") onMouseScrolled(scrollDelta.toDouble())
         }
     }
@@ -923,7 +923,7 @@ abstract class UScreen(
         override fun uMouseDragged(x: Double, y: Double, button: Int, modifiers: UKeyboard.Modifiers): Boolean =
             superMouseDragged(x, y, button, modifiers)
 
-        override fun uMouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double): Boolean =
+        override fun uMouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double, modifiers: UKeyboard.Modifiers): Boolean =
             superMouseScrolled(x, y, scrollX, scrollY)
 
         override fun uCharTyped(codepoint: Int): Boolean =
@@ -958,8 +958,8 @@ abstract class UScreen(
         // Must be called with consistently scaled scroll deltas on all mc/lwjgl versions.
         // This is to ensure a consistent scrolling experience across all versions.
         // See onMouseScrolled(Double) for further explanation.
-        fun uMouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double): Boolean =
-            uSuperInputHandler().uMouseScrolled(x, y, scrollX, scrollY)
+        fun uMouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double, modifiers: UKeyboard.Modifiers): Boolean =
+            uSuperInputHandler().uMouseScrolled(x, y, scrollX, scrollY, modifiers)
 
         fun uCharTyped(codepoint: Int): Boolean =
             uSuperInputHandler().uCharTyped(codepoint)

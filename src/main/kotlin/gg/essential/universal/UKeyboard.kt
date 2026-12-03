@@ -607,6 +607,7 @@ object UKeyboard {
         val isSuper: Boolean,
     ) {
         @Deprecated("Old constructor")
+        @Suppress("DEPRECATION")
         constructor(isCtrl: Boolean, isShift: Boolean, isAlt: Boolean) :
                 this(isCtrl, isShift, isAlt, isSuper = isSuperKeyDown())
 

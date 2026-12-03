@@ -435,7 +435,7 @@ abstract class UScreen(
 
     final override fun keyTyped(typedChar: Char, keyCode: Int) {
         inputHandler?.let {
-            val handled = if (keyCode != 0) false else {
+            val handled = if (keyCode == 0) false else {
                 it.uKeyPressed(keyCode, 0, getUModifiers())
             }
             if (!handled

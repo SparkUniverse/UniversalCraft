@@ -469,12 +469,9 @@ object UKeyboard {
     @JvmStatic
     fun isAltKeyDown(): Boolean = isKeyDown(KEY_LMENU) || isKeyDown(KEY_RMENU)
 
-    @Deprecated("Inconsistent ctrl modifier behaviour depending on OS and MC versions", replaceWith = ReplaceWith("getKeyModifiers()"))
+    @Deprecated("Inconsistent ctrl modifier behaviour depending on OS and MC versions. If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
     fun getModifiers(): Modifiers = Modifiers(isCtrlKeyDown(), isShiftKeyDown(), isAltKeyDown(), isSuperKeyDown())
-
-    @JvmStatic
-    fun getKeyModifiers(): Modifiers = Modifiers(isControlKeyDown(), isShiftKeyDown(), isAltKeyDown(), isSuperKeyDown())
 
     @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic

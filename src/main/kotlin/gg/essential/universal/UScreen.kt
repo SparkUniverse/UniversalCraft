@@ -1,12 +1,12 @@
 package gg.essential.universal
 
+import gg.essential.universal.UKeyboard.Modifiers
 import gg.essential.universal.render.UGpuSampler
 import gg.essential.universal.render.UGpuTextureView
 import gg.essential.universal.render.URenderPipeline
 import gg.essential.universal.shader.BlendState
 import gg.essential.universal.vertex.UBufferBuilder
 import net.minecraft.client.gui.GuiScreen
-import java.awt.Color
 
 //#if MC>=12109
 //$$ import net.minecraft.client.gui.Click
@@ -427,7 +427,7 @@ abstract class UScreen(
     final override fun keyTyped(typedChar: Char, keyCode: Int) {
         inputHandler?.let {
             val handled = if (keyCode != 0) false else {
-                it.uKeyPressed(keyCode, 0, UKeyboard.getKeyModifiers())
+                it.uKeyPressed(keyCode, 0, getUModifiers())
             }
             if (!handled
                 && !typedChar.isISOControl() // Block control code characters. E.G. the 'CTRL + A' character. https://en.wikipedia.org/wiki/Control_character
@@ -435,21 +435,21 @@ abstract class UScreen(
             ) {
                 it.uCharTyped(typedChar.code)
             }
-        } ?: @Suppress("DEPRECATION") onKeyPressed(keyCode, typedChar, UKeyboard.getKeyModifiers())
+        } ?: @Suppress("DEPRECATION") onKeyPressed(keyCode, typedChar, UKeyboard.getModifiers())
     }
 
     final override fun mouseClicked(mouseX: Int, mouseY: Int, mouseButton: Int) {
-        inputHandler?.uMouseClicked(mouseX.restoreFrac(UMouse.Scaled.x), mouseY.restoreFrac(UMouse.Scaled.y), mouseButton, UKeyboard.getKeyModifiers())
+        inputHandler?.uMouseClicked(mouseX.restoreFrac(UMouse.Scaled.x), mouseY.restoreFrac(UMouse.Scaled.y), mouseButton, getUModifiers())
             ?: @Suppress("DEPRECATION") onMouseClicked(mouseX.toDouble(), mouseY.toDouble(), mouseButton)
     }
 
     final override fun mouseReleased(mouseX: Int, mouseY: Int, state: Int) {
-        inputHandler?.uMouseReleased(mouseX.restoreFrac(UMouse.Scaled.x), mouseY.restoreFrac(UMouse.Scaled.y), state, UKeyboard.getKeyModifiers())
+        inputHandler?.uMouseReleased(mouseX.restoreFrac(UMouse.Scaled.x), mouseY.restoreFrac(UMouse.Scaled.y), state, getUModifiers())
             ?: @Suppress("DEPRECATION") onMouseReleased(mouseX.toDouble(), mouseY.toDouble(), state)
     }
 
     final override fun mouseClickMove(mouseX: Int, mouseY: Int, clickedMouseButton: Int, timeSinceLastClick: Long) {
-        inputHandler?.uMouseDragged(mouseX.restoreFrac(UMouse.Scaled.x), mouseY.restoreFrac(UMouse.Scaled.y), clickedMouseButton, UKeyboard.getKeyModifiers())
+        inputHandler?.uMouseDragged(mouseX.restoreFrac(UMouse.Scaled.x), mouseY.restoreFrac(UMouse.Scaled.y), clickedMouseButton, getUModifiers())
             ?: @Suppress("DEPRECATION") onMouseDragged(mouseX.toDouble(), mouseY.toDouble(), clickedMouseButton, timeSinceLastClick)
     }
 
@@ -980,6 +980,11 @@ abstract class UScreen(
         fun displayScreen(screen: GuiScreen?) {
             UMinecraft.currentScreenObj = screen
         }
+
+        //#if MC < 1.15.2
+        @Suppress("DEPRECATION")
+        private fun getUModifiers(): Modifiers = Modifiers(UKeyboard.isControlKeyDown(), UKeyboard.isShiftKeyDown(), UKeyboard.isAltKeyDown(), UKeyboard.isSuperKeyDown())
+        //#endif
 
         /** Whether the [uCreateRenderer] API must be used because the old [onDrawScreen] is no longer supported. */
         val isRendererRequired: Boolean

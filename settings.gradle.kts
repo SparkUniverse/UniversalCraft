@@ -8,7 +8,7 @@ pluginManagement {
         maven("https://repo.essential.gg/repository/maven-public")
     }
     plugins {
-        val egtVersion = "0.7.3"
+        val egtVersion = "0.7.4"
         id("gg.essential.multi-version.root") version egtVersion
         id("gg.essential.multi-version.api-validation") version egtVersion
     }
@@ -77,6 +77,7 @@ listOf(
     "26.3-fabric",
     "26.3-forge",
     "26.3-neoforge",
+    "26.4-fabric",
 ).forEach { version ->
     include(":$version")
     project(":$version").apply {

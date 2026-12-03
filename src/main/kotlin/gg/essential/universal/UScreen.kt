@@ -1,6 +1,5 @@
 package gg.essential.universal
 
-import gg.essential.universal.UKeyboard.Modifiers
 import gg.essential.universal.render.UGpuSampler
 import gg.essential.universal.render.UGpuTextureView
 import gg.essential.universal.render.URenderPipeline
@@ -982,7 +981,7 @@ abstract class UScreen(
         }
 
         @Suppress("DEPRECATION")
-        private fun getUModifiers(): Modifiers = Modifiers(UKeyboard.isControlKeyDown(), UKeyboard.isShiftKeyDown(), UKeyboard.isAltKeyDown(), UKeyboard.isSuperKeyDown())
+        private fun getUModifiers(): UKeyboard.Modifiers = UKeyboard.Modifiers(UKeyboard.isControlKeyDown(), UKeyboard.isShiftKeyDown(), UKeyboard.isAltKeyDown(), UKeyboard.isSuperKeyDown())
 
         /** Whether the [uCreateRenderer] API must be used because the old [onDrawScreen] is no longer supported. */
         val isRendererRequired: Boolean

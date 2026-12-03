@@ -185,7 +185,8 @@ abstract class UScreen(
     //$$ final override fun keyPressed(input: KeyInput): Boolean {
     //$$     inputHandler?.let {
             //#if MC >= 26.3
-            //$$ return it.uKeyPressed(input.keycode, input.key, input.modifiers.toModifiers())
+            //$$ orgKeyInput = input
+            //$$ return it.uKeyPressed(input.keycode, input.key, input.modifiers.toModifiers()).also { orgKeyInput = null }
             //#else
             //$$ return it.uKeyPressed(input.key, input.scancode, input.modifiers.toModifiers())
             //#endif
@@ -910,7 +911,14 @@ abstract class UScreen(
 
     @Suppress("unused")
     private fun superKeyPressed(key: Int, scanCode: Int, modifiers: UKeyboard.Modifiers): Boolean {
-        //#if MC >= 1.21.9
+        //#if MC >= 26.4
+        //$$ // Note: `KeyEvent` is (key, keycode, ...) where our `key` is the keycode and our `scanCode` is the `key`
+        //$$ val org = orgKeyInput
+        //$$ return super.keyPressed(KeyEvent(scanCode, key, modifiers.toInt(), if (org?.keycode == key) org.repeat else false))
+        //#elseif MC >= 26.3
+        //$$ // Note: `KeyEvent` is (key, keycode, ...) where our `key` is the keycode and our `scanCode` is the `key`
+        //$$ return super.keyPressed(KeyEvent(scanCode, key, modifiers.toInt()))
+        //#elseif MC >= 1.21.9
         //$$ return super.keyPressed(KeyInput(key, scanCode, modifiers.toInt()))
         //#elseif MC >= 1.15.2
         //$$ return super.keyPressed(key, scanCode, modifiers.toInt())
@@ -922,7 +930,13 @@ abstract class UScreen(
 
     @Suppress("unused")
     private fun superKeyReleased(key: Int, scanCode: Int, modifiers: UKeyboard.Modifiers): Boolean {
-        //#if MC >= 1.21.9
+        //#if MC >= 26.4
+        //$$ // Note: `KeyEvent` is (key, keycode, ...) where our `key` is the keycode and our `scanCode` is the `key`
+        //$$ return super.keyReleased(KeyEvent(scanCode, key, modifiers.toInt(), false))
+        //#elseif MC >= 26.3
+        //$$ // Note: `KeyEvent` is (key, keycode, ...) where our `key` is the keycode and our `scanCode` is the `key`
+        //$$ return super.keyReleased(KeyEvent(scanCode, key, modifiers.toInt()))
+        //#elseif MC >= 1.21.9
         //$$ return super.keyReleased(KeyInput(key, scanCode, modifiers.toInt()))
         //#elseif MC >= 1.15.2
         //$$ return super.keyReleased(key, scanCode, modifiers.toInt())

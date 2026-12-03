@@ -981,10 +981,8 @@ abstract class UScreen(
             UMinecraft.currentScreenObj = screen
         }
 
-        //#if MC < 1.15.2
         @Suppress("DEPRECATION")
         private fun getUModifiers(): Modifiers = Modifiers(UKeyboard.isControlKeyDown(), UKeyboard.isShiftKeyDown(), UKeyboard.isAltKeyDown(), UKeyboard.isSuperKeyDown())
-        //#endif
 
         /** Whether the [uCreateRenderer] API must be used because the old [onDrawScreen] is no longer supported. */
         val isRendererRequired: Boolean

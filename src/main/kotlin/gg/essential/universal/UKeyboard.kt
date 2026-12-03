@@ -611,11 +611,16 @@ object UKeyboard {
                 this(isCtrl, isShift, isAlt, isSuper = isSuperKeyDown())
 
         /**
-         * Checks that only the OS specific modifier key is active (Ctrl on Windows/Linux, Command (super) on Mac).
+         * Checks that the primary modifier of the current OS is enabled (Ctrl on Windows/Linux, Command (super) on Mac).
+         * AKA the shortcut key for copy/paste/select all/etc.
          */
-        fun isPlatformModifierActive() = if (UMinecraft.isRunningOnMac) isSuper else isCtrl
+        val isOSPrimary = if (UMinecraft.isRunningOnMac) isSuper else isCtrl
 
-        fun isOnlyPlatformModifierActive() =
+        /**
+         * Checks that ONLY the primary modifier of the current OS is enabled (Ctrl on Windows/Linux, Command (super) on Mac).
+         * AKA the shortcut key for copy/paste/select all/etc.
+         */
+        val isOnlyOSPrimary =
             if (UMinecraft.isRunningOnMac) isSuper && !isShift && !isAlt && !isCtrl
             else isCtrl && !isShift && !isAlt && !isSuper
 

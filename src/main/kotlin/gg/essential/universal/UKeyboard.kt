@@ -440,40 +440,66 @@ object UKeyboard {
         //#endif
     }
 
+    @Deprecated("Use isOSPrimaryModifierKeyDown() instead if you want the platform-appropriate modifier key (Ctrl on Windows/Linux, Command on Mac). " +
+            "Alternatively use isControlKeyDown() or isSuperKeyDown() if you specifically want to check for Ctrl or Command respectively.")
     @JvmStatic
     fun isCtrlKeyDown(): Boolean = if (UMinecraft.isRunningOnMac) {
         isKeyDown(KEY_LMETA) || isKeyDown(KEY_RMETA)
     } else isKeyDown(KEY_LCONTROL) || isKeyDown(KEY_RCONTROL)
 
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
+    @JvmStatic
+    fun isOSPrimaryModifierKeyDown(): Boolean =
+        if (UMinecraft.isRunningOnMac) isSuperKeyDown()
+        else isControlKeyDown()
+
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
+    @JvmStatic
+    fun isSuperKeyDown(): Boolean = isKeyDown(KEY_LMETA) || isKeyDown(KEY_RMETA)
+
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
+    @JvmStatic
+    fun isControlKeyDown(): Boolean = isKeyDown(KEY_LCONTROL) || isKeyDown(KEY_RCONTROL)
+
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
     fun isShiftKeyDown(): Boolean = isKeyDown(KEY_LSHIFT) || isKeyDown(KEY_RSHIFT)
 
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
     fun isAltKeyDown(): Boolean = isKeyDown(KEY_LMENU) || isKeyDown(KEY_RMENU)
 
+    @Deprecated("Inconsistent ctrl modifier behaviour depending on OS and MC versions. If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun getModifiers(): Modifiers = Modifiers(isCtrlKeyDown(), isShiftKeyDown(), isAltKeyDown())
+    fun getModifiers(): Modifiers = Modifiers(isCtrlKeyDown(), isShiftKeyDown(), isAltKeyDown(), isSuperKeyDown())
 
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlA(key: Int): Boolean = key == KEY_A && isCtrlKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlA(key: Int): Boolean = key == KEY_A && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlC(key: Int): Boolean = key == KEY_C && isCtrlKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlC(key: Int): Boolean = key == KEY_C && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlV(key: Int): Boolean = key == KEY_V && isCtrlKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlV(key: Int): Boolean = key == KEY_V && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlX(key: Int): Boolean = key == KEY_X && isCtrlKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlX(key: Int): Boolean = key == KEY_X && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlY(key: Int): Boolean = key == KEY_Y && isCtrlKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlY(key: Int): Boolean = key == KEY_Y && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlZ(key: Int): Boolean = key == KEY_Z && isCtrlKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlZ(key: Int): Boolean = key == KEY_Z && isOSPrimaryModifierKeyDown() && !isShiftKeyDown() && !isAltKeyDown()
 
+    @Deprecated("If using from a key event, use the provided modifiers instead of calling this method.")
     @JvmStatic
-    fun isKeyComboCtrlShiftZ(key: Int): Boolean = key == KEY_Z && isCtrlKeyDown() && isShiftKeyDown() && !isAltKeyDown()
+    fun isKeyComboCtrlShiftZ(key: Int): Boolean = key == KEY_Z && isOSPrimaryModifierKeyDown() && isShiftKeyDown() && !isAltKeyDown()
 
     @JvmStatic
     fun isEnterKey(key: Int) = key == KEY_ENTER || key == KEY_NUMPADENTER
@@ -574,7 +600,39 @@ object UKeyboard {
     @JvmStatic
     fun getKeyName(keyCode: Int): String? = getKeyName(keyCode, -1)
 
-    data class Modifiers(val isCtrl: Boolean, val isShift: Boolean, val isAlt: Boolean)
+    data class Modifiers(
+        val isCtrl: Boolean,
+        val isShift: Boolean,
+        val isAlt: Boolean,
+        val isSuper: Boolean,
+    ) {
+        @Deprecated("Old constructor")
+        @Suppress("DEPRECATION")
+        constructor(isCtrl: Boolean, isShift: Boolean, isAlt: Boolean) :
+                this(isCtrl, isShift, isAlt, isSuper = isSuperKeyDown())
+
+        /**
+         * Checks that the primary modifier of the current OS is enabled (Ctrl on Windows/Linux, Command (super) on Mac).
+         * AKA the shortcut key for copy/paste/select all/etc.
+         */
+        val isOSPrimary = if (UMinecraft.isRunningOnMac) isSuper else isCtrl
+
+        /**
+         * Checks that ONLY the primary modifier of the current OS is enabled (Ctrl on Windows/Linux, Command (super) on Mac).
+         * AKA the shortcut key for copy/paste/select all/etc.
+         */
+        val isOnlyOSPrimary =
+            if (UMinecraft.isRunningOnMac) isSuper && !isShift && !isAlt && !isCtrl
+            else isCtrl && !isShift && !isAlt && !isSuper
+
+        @Deprecated("For api compatibility, we keep the old copy method that doesn't include isSuper. It will just copy the current value of isSuper.")
+        fun copy(
+            isCtrl: Boolean = this.isCtrl,
+            isShift: Boolean = this.isShift,
+            isAlt: Boolean = this.isAlt,
+        ) = Modifiers(isCtrl, isShift, isAlt, isSuper)
+
+    }
 
     //#if MC>=11502
     //$$ internal fun Modifiers?.toInt() = listOf(
@@ -582,10 +640,12 @@ object UKeyboard {
         //$$ this?.isCtrl to SDLKeycode.SDL_KMOD_CTRL,
         //$$ this?.isShift to SDLKeycode.SDL_KMOD_SHIFT,
         //$$ this?.isAlt to SDLKeycode.SDL_KMOD_ALT,
+        //$$ this?.isSuper to SDLKeycode.SDL_KMOD_GUI,
         //#else
         //$$ this?.isCtrl to GLFW.GLFW_MOD_CONTROL,
         //$$ this?.isShift to GLFW.GLFW_MOD_SHIFT,
         //$$ this?.isAlt to GLFW.GLFW_MOD_ALT,
+        //$$ this?.isSuper to GLFW.GLFW_MOD_SUPER,
         //#endif
     //$$ ).sumOf { (modifier, value) -> if (modifier == true) value else 0 }
     //$$
@@ -594,10 +654,12 @@ object UKeyboard {
         //$$ isCtrl = (this and SDLKeycode.SDL_KMOD_CTRL) != 0,
         //$$ isShift = (this and SDLKeycode.SDL_KMOD_SHIFT) != 0,
         //$$ isAlt = (this and SDLKeycode.SDL_KMOD_ALT) != 0,
+        //$$ isSuper = (this and SDLKeycode.SDL_KMOD_GUI) != 0,
         //#else
         //$$ isCtrl = (this and GLFW.GLFW_MOD_CONTROL) != 0,
         //$$ isShift = (this and GLFW.GLFW_MOD_SHIFT) != 0,
         //$$ isAlt = (this and GLFW.GLFW_MOD_ALT) != 0,
+        //$$ isSuper = (this and GLFW.GLFW_MOD_SUPER) != 0,
         //#endif
     //$$ )
     //#endif

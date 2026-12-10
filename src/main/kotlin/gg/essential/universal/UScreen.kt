@@ -254,17 +254,13 @@ abstract class UScreen(
     //$$     if (click.button() == 1) lastClick = UMinecraft.getTime()
     //$$
     //$$     inputHandler?.let {
-    //$$         return it.uMouseClicked(click.x, click.y, click.button(), click.modifiers().toModifiers()).also {
+    //$$         return it.uMouseClicked(click.x, click.y, buttonFromNative(click.button()), click.modifiers().toModifiers()).also {
     //$$             lastMouseInput = null
     //$$             lastDoubled = null
     //$$         }
     //$$     }
     //$$
-        //#if MC >= 26.3
-        //$$ @Suppress("DEPRECATION") onMouseClicked(click.x, click.y, UMouse.buttonSdlToGlfw(click.button()))
-        //#else
-        //$$ @Suppress("DEPRECATION") onMouseClicked(click.x, click.y, click.button())
-        //#endif
+    //$$     @Suppress("DEPRECATION") onMouseClicked(click.x, click.y, buttonFromNative(click.button()))
     //$$     lastMouseInput = null
     //$$     lastDoubled = null
     //$$     return false
@@ -274,12 +270,12 @@ abstract class UScreen(
     //$$     lastMouseInput = click.buttonInfo
     //$$
     //$$     inputHandler?.let {
-    //$$         return it.uMouseReleased(click.x, click.y, click.button(), click.modifiers().toModifiers()).also {
+    //$$         return it.uMouseReleased(click.x, click.y, buttonFromNative(click.button()), click.modifiers().toModifiers()).also {
     //$$             lastMouseInput = null
     //$$         }
     //$$     }
     //$$
-    //$$     @Suppress("DEPRECATION") onMouseReleased(click.x, click.y, click.button())
+    //$$     @Suppress("DEPRECATION") onMouseReleased(click.x, click.y, buttonFromNative(click.button()))
     //$$     lastMouseInput = null
     //$$     return false
     //$$ }
@@ -290,12 +286,12 @@ abstract class UScreen(
     //$$     lastDraggedDy = offsetY
     //$$
     //$$     inputHandler?.let {
-    //$$         return it.uMouseDragged(click.x, click.y, click.button(), click.modifiers().toModifiers()).also {
+    //$$         return it.uMouseDragged(click.x, click.y, buttonFromNative(click.button()), click.modifiers().toModifiers()).also {
     //$$             lastMouseInput = null
     //$$         }
     //$$     }
     //$$
-    //$$     @Suppress("DEPRECATION") onMouseDragged(click.x, click.y, click.button(), UMinecraft.getTime() - lastClick)
+    //$$     @Suppress("DEPRECATION") onMouseDragged(click.x, click.y, buttonFromNative(click.button()), UMinecraft.getTime() - lastClick)
     //$$     lastMouseInput = null
     //$$     return false
     //$$ }
@@ -849,10 +845,30 @@ abstract class UScreen(
         onDrawBackground(tint)
     }
 
+    // As of 26.3, Minecraft numbers mouse buttons the SDL way, whereas [InputHandler] always uses the GLFW numbering.
+    // So we need to convert buttons on their way into the handler, and back again on their way out to `super`.
+    @Suppress("unused")
+    private fun buttonFromNative(button: Int): Int {
+        //#if MC >= 26.3
+        //$$ return UMouse.buttonSdlToGlfw(button)
+        //#else
+        return button
+        //#endif
+    }
+
+    @Suppress("unused")
+    private fun buttonToNative(button: Int): Int {
+        //#if MC >= 26.3
+        //$$ return UMouse.buttonGlfwToSdl(button)
+        //#else
+        return button
+        //#endif
+    }
+
     @Suppress("unused")
     private fun superMouseClicked(x: Double, y: Double, button: Int, modifiers: UKeyboard.Modifiers): Boolean {
         //#if MC >= 1.21.9
-        //$$ return super.mouseClicked(Click(x, y, MouseInput(button, modifiers.toInt())), lastDoubled ?: false)
+        //$$ return super.mouseClicked(Click(x, y, MouseInput(buttonToNative(button), modifiers.toInt())), lastDoubled ?: false)
         //#elseif MC >= 1.15.2
         //$$ return super.mouseClicked(x, y, button)
         //#else
@@ -864,7 +880,7 @@ abstract class UScreen(
     @Suppress("unused")
     private fun superMouseReleased(x: Double, y: Double, button: Int, modifiers: UKeyboard.Modifiers): Boolean {
         //#if MC >= 1.21.9
-        //$$ return super.mouseReleased(Click(x, y, MouseInput(button, modifiers.toInt())))
+        //$$ return super.mouseReleased(Click(x, y, MouseInput(buttonToNative(button), modifiers.toInt())))
         //#elseif MC >= 1.15.2
         //$$ return super.mouseReleased(x, y, button)
         //#else
@@ -876,7 +892,7 @@ abstract class UScreen(
     @Suppress("unused")
     private fun superMouseDragged(x: Double, y: Double, button: Int, modifiers: UKeyboard.Modifiers): Boolean {
         //#if MC >= 1.21.9
-        //$$ return super.mouseDragged(Click(x, y, MouseInput(button, modifiers.toInt())), lastDraggedDx, lastDraggedDy)
+        //$$ return super.mouseDragged(Click(x, y, MouseInput(buttonToNative(button), modifiers.toInt())), lastDraggedDx, lastDraggedDy)
         //#elseif MC >= 1.15.2
         //$$ return super.mouseDragged(x, y, button, lastDraggedDx, lastDraggedDy)
         //#else
@@ -977,6 +993,8 @@ abstract class UScreen(
      *
      * On versions below 1.16, the boolean returns are not passed to Minecraft as they are not used,
      * the interface still replaces and executes the same for consistency.
+     *
+     * Mouse buttons are numbered the GLFW way (0 = left, 1 = right, 2 = middle) on all Minecraft versions.
      */
     interface InputHandler {
         fun uSuperInputHandler(): InputHandler
